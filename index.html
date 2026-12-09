@@ -140,74 +140,84 @@
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-4">
       <!-- Emblem + Title Block -->
       <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
-        <!-- POWERFUL CUSTOM SVG MILITARY INSTITUTE CREST -->
-        <div class="shrink-0 relative group">
-          <div class="absolute -inset-1 bg-gradient-to-tr from-command-gold/40 via-command-crimson/30 to-command-gold/40 rounded-full blur-md opacity-75 group-hover:opacity-100 transition"></div>
-          <svg class="w-20 h-20 sm:w-24 sm:h-24 relative drop-shadow-[0_4px_14px_rgba(212,175,55,0.45)]" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" aria-label="Vanguard Institute of Warfare & Strategic Doctrine Crest">
+        <!-- EXPANDED WINGED MILITARY INSTITUTE CREST -->
+        <div class="shrink-0 relative group w-40 h-28 sm:w-52 sm:h-36 lg:w-60 lg:h-40 flex items-center justify-center">
+          <div class="absolute inset-x-4 inset-y-5 bg-gradient-to-r from-command-gold/25 via-command-crimson/20 to-command-gold/25 rounded-full blur-xl opacity-80 group-hover:opacity-100 transition"></div>
+          <svg class="w-full h-full relative drop-shadow-[0_5px_18px_rgba(212,175,55,0.5)]" viewBox="0 0 440 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Winged golden military crest of the Vanguard Institute of Warfare and Strategic Doctrine">
             <defs>
-              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#f8e08e"/>
-                <stop offset="45%" stop-color="#d4af37"/>
-                <stop offset="100%" stop-color="#8c6b14"/>
+              <linearGradient id="wingGold" x1="0" y1="0" x2="0.9" y2="1">
+                <stop offset="0" stop-color="#fff0b0"/>
+                <stop offset="0.42" stop-color="#d4af37"/>
+                <stop offset="1" stop-color="#80600f"/>
               </linearGradient>
-              <linearGradient id="shieldBg" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#131c31"/>
-                <stop offset="60%" stop-color="#090e1a"/>
-                <stop offset="100%" stop-color="#1f090d"/>
+              <linearGradient id="crestGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff0b0"/>
+                <stop offset="0.48" stop-color="#d4af37"/>
+                <stop offset="1" stop-color="#8c6b14"/>
               </linearGradient>
-              <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#dc2626"/>
-                <stop offset="100%" stop-color="#7f1d1d"/>
+              <linearGradient id="crestShield" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1b2943"/>
+                <stop offset="0.58" stop-color="#090e1a"/>
+                <stop offset="1" stop-color="#260d13"/>
               </linearGradient>
+              <linearGradient id="crestRed" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ef4444"/>
+                <stop offset="1" stop-color="#7f1d1d"/>
+              </linearGradient>
+              <filter id="crestGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="2.2" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
             </defs>
 
-            <!-- Outer Tactical Radar Ring -->
-            <circle cx="110" cy="110" r="102" fill="#070b14" stroke="url(#goldGrad)" stroke-width="3"/>
-            <circle cx="110" cy="110" r="94" fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-dasharray="3 3"/>
-
-            <!-- Crossed Sabers / Broadswords Behind Shield -->
-            <g stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round">
-              <!-- Sword 1 (Bottom-Left to Top-Right) -->
-              <line x1="34" y1="186" x2="186" y2="34" stroke="#e2e8f0" stroke-width="4.5"/>
-              <line x1="34" y1="186" x2="186" y2="34" stroke="url(#goldGrad)" stroke-width="1.5"/>
-              <!-- Hilt 1 -->
-              <line x1="44" y1="158" x2="62" y2="176" stroke="url(#goldGrad)" stroke-width="4"/>
-              <circle cx="32" cy="188" r="4" fill="url(#goldGrad)"/>
-
-              <!-- Sword 2 (Bottom-Right to Top-Left) -->
-              <line x1="186" y1="186" x2="34" y2="34" stroke="#e2e8f0" stroke-width="4.5"/>
-              <line x1="186" y1="186" x2="34" y2="34" stroke="url(#goldGrad)" stroke-width="1.5"/>
-              <!-- Hilt 2 -->
-              <line x1="176" y1="158" x2="158" y2="176" stroke="url(#goldGrad)" stroke-width="4"/>
-              <circle cx="188" cy="188" r="4" fill="url(#goldGrad)"/>
+            <!-- Broad, symmetrical raised wings with individually defined feathers -->
+            <g fill="url(#wingGold)" stroke="#8c6b14" stroke-width="1.3" stroke-linejoin="round" filter="url(#crestGlow)">
+              <!-- Left wing -->
+              <path d="M184 91 C151 72 112 48 26 38 C48 62 76 82 112 99 C79 89 43 87 8 94 C42 113 83 125 133 126 C151 119 169 107 184 91Z"/>
+              <path d="M174 99 C139 91 101 83 42 83 C75 103 105 116 148 124Z" opacity=".92"/>
+              <path d="M166 111 C132 111 101 116 63 132 C101 139 137 135 169 124Z" opacity=".95"/>
+              <path d="M172 121 C145 133 122 147 99 166 C135 160 160 145 183 130Z"/>
+              <path d="M180 81 C149 54 119 31 72 18 C96 49 124 72 164 96Z" opacity=".95"/>
+              <!-- Right wing -->
+              <path d="M256 91 C289 72 328 48 414 38 C392 62 364 82 328 99 C361 89 397 87 432 94 C398 113 357 125 307 126 C289 119 271 107 256 91Z"/>
+              <path d="M266 99 C301 91 339 83 398 83 C365 103 335 116 292 124Z" opacity=".92"/>
+              <path d="M274 111 C308 111 339 116 377 132 C339 139 303 135 271 124Z" opacity=".95"/>
+              <path d="M268 121 C295 133 318 147 341 166 C305 160 280 145 257 130Z"/>
+              <path d="M260 81 C291 54 321 31 368 18 C344 49 316 72 276 96Z" opacity=".95"/>
             </g>
-
-            <!-- Laurel Wreath Left & Right -->
-            <path d="M58 168 C34 146, 28 110, 42 74 C45 92, 48 115, 62 142 Z" fill="url(#goldGrad)" opacity="0.85"/>
-            <path d="M162 168 C186 146, 192 110, 178 74 C175 92, 172 115, 158 142 Z" fill="url(#goldGrad)" opacity="0.85"/>
-
-            <!-- Central Heraldic War Shield -->
-            <path d="M56 46 L110 32 L164 46 L164 114 C164 152, 110 182, 110 182 C110 182, 56 152, 56 114 Z"
-                  fill="url(#shieldBg)" stroke="url(#goldGrad)" stroke-width="4"/>
-
-            <!-- Inner Crimson Chevron & Tactical Grid inside Shield -->
-            <path d="M64 53 L110 41 L156 53 L156 112 C156 144, 110 171, 110 171 C110 171, 64 144, 64 112 Z"
-                  fill="none" stroke="url(#crimsonGrad)" stroke-width="2"/>
-            <polygon points="64,108 110,82 156,108 156,122 110,96 64,122" fill="url(#crimsonGrad)" opacity="0.85"/>
-
-            <!-- Stylized Eagle / War Wings & Compass Star -->
-            <path d="M72 78 L98 86 L110 66 L122 86 L148 78 L128 98 L110 92 L92 98 Z" fill="url(#goldGrad)"/>
-            <!-- Central Compass / Targeting Reticle -->
-            <circle cx="110" cy="128" r="18" fill="none" stroke="url(#goldGrad)" stroke-width="1.8"/>
-            <polygon points="110,106 114,124 132,128 114,132 110,150 106,132 88,128 106,124" fill="url(#goldGrad)"/>
-            <circle cx="110" cy="128" r="3.5" fill="#dc2626"/>
-
-            <!-- Top Command Crown / Battlement Turret -->
-            <path d="M88 32 L88 20 L97 20 L97 25 L105 25 L105 18 L115 18 L115 25 L123 25 L123 20 L132 20 L132 32 Z" fill="url(#goldGrad)"/>
-
-            <!-- Bottom Scroll Banner -->
-            <path d="M44 176 Q110 196 176 176 L170 192 Q110 210 50 192 Z" fill="url(#crimsonGrad)" stroke="url(#goldGrad)" stroke-width="1.5"/>
-            <text x="110" y="191" text-anchor="middle" fill="#f8e08e" font-family="Cinzel, serif" font-weight="800" font-size="11" letter-spacing="2.5">VIWSD • APEX</text>
+            <!-- Feather engraving lines -->
+            <g fill="none" stroke="#f8e08e" stroke-width="1.4" opacity=".78" stroke-linecap="round">
+              <path d="M177 96 Q113 64 39 48 M164 108 Q100 91 23 96 M160 119 Q111 119 75 130 M174 128 Q139 146 111 158 M171 86 Q130 47 83 27"/>
+              <path d="M263 96 Q327 64 401 48 M276 108 Q340 91 417 96 M280 119 Q329 119 365 130 M266 128 Q301 146 329 158 M269 86 Q310 47 357 27"/>
+            </g>
+            <!-- Wing roots and central command medallion -->
+            <path d="M174 92 Q192 78 220 78 Q248 78 266 92 L258 132 Q240 151 220 157 Q200 151 182 132Z" fill="#0b101d" stroke="url(#crestGold)" stroke-width="3"/>
+            <circle cx="220" cy="108" r="67" fill="#070b14" stroke="url(#crestGold)" stroke-width="4"/>
+            <circle cx="220" cy="108" r="59" fill="none" stroke="url(#crestGold)" stroke-width="1.4" stroke-dasharray="3 3"/>
+            <!-- Crossed ceremonial swords behind shield -->
+            <g stroke="url(#crestGold)" stroke-width="3" stroke-linecap="round">
+              <path d="M177 151 L263 65 M185 143 L177 151 L168 142"/>
+              <path d="M263 151 L177 65 M255 143 L263 151 L272 142"/>
+            </g>
+            <!-- Main shield -->
+            <path d="M185 62 L220 52 L255 62 L255 111 C255 139 220 158 220 158 C220 158 185 139 185 111Z" fill="url(#crestShield)" stroke="url(#crestGold)" stroke-width="3.5"/>
+            <path d="M192 68 L220 60 L248 68 L248 110 C248 131 220 148 220 148 C220 148 192 131 192 110Z" fill="none" stroke="url(#crestRed)" stroke-width="1.7"/>
+            <path d="M193 100 L220 85 L247 100 L247 110 L220 95 L193 110Z" fill="url(#crestRed)"/>
+            <!-- Command eagle and compass star -->
+            <path d="M197 78 L213 84 L220 72 L227 84 L243 78 L231 91 L220 87 L209 91Z" fill="url(#crestGold)"/>
+            <circle cx="220" cy="119" r="15" fill="none" stroke="url(#crestGold)" stroke-width="1.6"/>
+            <path d="M220 99 L224 115 L240 119 L224 123 L220 139 L216 123 L200 119 L216 115Z" fill="url(#crestGold)"/>
+            <circle cx="220" cy="119" r="3" fill="#dc2626"/>
+            <!-- Crowned battlement detail -->
+            <path d="M207 54 V43 H214 V48 H219 V40 H226 V48 H231 V43 H238 V54Z" fill="url(#crestGold)"/>
+            <!-- Institute ribbon -->
+            <path d="M164 165 Q220 181 276 165 L269 183 Q220 197 171 183Z" fill="url(#crestRed)" stroke="url(#crestGold)" stroke-width="1.8"/>
+            <text x="220" y="180" text-anchor="middle" fill="#fff0b0" font-family="Cinzel,serif" font-size="10" font-weight="900" letter-spacing="2.1">VIWSD • APEX</text>
+            <!-- Small star accents -->
+            <g fill="#f8e08e">
+              <path d="M18 153 l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/>
+              <path d="M422 153 l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/>
+            </g>
           </svg>
         </div>
 

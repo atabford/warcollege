@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VANGUARD INSTITUTE OF WARFARE & STRATEGIC DOCTRINE (VIWSD)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Cinzel', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            command: {
+              950: '#060911',
+              900: '#0b101d',
+              850: '#101728',
+              800: '#162036',
+              700: '#1f2d4a',
+              gold: '#d4af37',
+              goldLight: '#f3d060',
+              goldDark: '#9e7f1b',
+              crimson: '#b91c1c',
+              crimsonBright: '#ef4444',
+              radar: '#10b981',
+              amber: '#f59e0b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Tactical Scrollbars & Subtle Grid Background */
+    body {
+      background-color: #060911;
+      color: #e2e8f0;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.05) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(185, 28, 28, 0.05) 0%, transparent 45%),
+        linear-gradient(to right, rgba(30, 41, 59, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b101d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #273759;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4af37;
+    }
+
+    .tactical-card {
+      background: linear-gradient(145deg, rgba(16, 23, 40, 0.95), rgba(11, 16, 29, 0.98));
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.75);
+    }
+
+    .tactical-card:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    .gold-glow {
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.18);
+    }
+
+    .tab-active-horiz {
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.22) 0%, rgba(212, 175, 55, 0.06) 100%);
+      border-bottom: 3px solid #d4af37;
+      color: #f3d060;
+    }
+
+    .tab-active-side {
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.22) 0%, rgba(212, 175, 55, 0.03) 100%);
+      border-left: 4px solid #d4af37;
+      color: #f3d060;
+    }
+
+    @keyframes pulseRadar {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .radar-dot {
+      animation: pulseRadar 2s infinite ease-in-out;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-command-gold selection:text-command-950">
+
+  <!-- TOP CLASSIFICATION & TELEMETRY BANNER -->
+  <div class="bg-command-950 border-b border-command-gold/30 text-[11px] font-mono tracking-wider py-1.5 px-4 flex flex-wrap items-center justify-between gap-2 z-50">
+    <div class="flex items-center gap-2.5">
+      <span class="inline-block w-2 h-2 rounded-full bg-command-radar radar-dot"></span>
+      <span class="text-command-radar font-semibold">NET-STATUS: SECURE // ENCRYPTED DOCTRINAL NODE</span>
+      <span class="hidden md:inline text-slate-500">|</span>
+      <span class="hidden md:inline text-command-gold">UNCLASSIFIED // STRATEGIC RESEARCH & PEER REVIEW PORTAL</span>
+    </div>
+    <div class="flex items-center gap-4 text-slate-300">
+      <span id="zulu-clock" class="text-command-goldLight font-semibold">UTC 00:00:00Z</span>
+      <span class="hidden sm:inline text-slate-500">|</span>
+      <span class="hidden sm:inline text-slate-400">CHARTER REG: VIWSD-INT-8840</span>
+    </div>
+  </div>
+
+  <!-- MAIN COMMAND HEADER WITH POWERFUL CUSTOM SVG HERALDRY -->
+  <header class="bg-gradient-to-r from-command-950 via-command-900 to-command-950 border-b border-command-gold/35 relative overflow-hidden">
+    <!-- Subtle Geometric Watermark -->
+    <div class="absolute inset-0 opacity-5 pointer-events-none flex items-center justify-center">
+      <svg class="w-[520px] h-[520px]" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="95" stroke="#d4af37" stroke-width="1" stroke-dasharray="4 4"/>
+        <circle cx="100" cy="100" r="70" stroke="#d4af37" stroke-width="0.75"/>
+        <polygon points="100,10 120,80 190,100 120,120 100,190 80,120 10,100 80,80" stroke="#d4af37" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-4">
+      <!-- Emblem + Title Block -->
+      <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
+        <!-- POWERFUL CUSTOM SVG MILITARY INSTITUTE CREST -->
+        <div class="shrink-0 relative group">
+          <div class="absolute -inset-1 bg-gradient-to-tr from-command-gold/40 via-command-crimson/30 to-command-gold/40 rounded-full blur-md opacity-75 group-hover:opacity-100 transition"></div>
+          <svg class="w-20 h-20 sm:w-24 sm:h-24 relative drop-shadow-[0_4px_14px_rgba(212,175,55,0.45)]" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" aria-label="Vanguard Institute of Warfare & Strategic Doctrine Crest">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f8e08e"/>
+                <stop offset="45%" stop-color="#d4af37"/>
+                <stop offset="100%" stop-color="#8c6b14"/>
+              </linearGradient>
+              <linearGradient id="shieldBg" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#131c31"/>
+                <stop offset="60%" stop-color="#090e1a"/>
+                <stop offset="100%" stop-color="#1f090d"/>
+              </linearGradient>
+              <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#dc2626"/>
+                <stop offset="100%" stop-color="#7f1d1d"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Outer Tactical Radar Ring -->
+            <circle cx="110" cy="110" r="102" fill="#070b14" stroke="url(#goldGrad)" stroke-width="3"/>
+            <circle cx="110" cy="110" r="94" fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-dasharray="3 3"/>
+
+            <!-- Crossed Sabers / Broadswords Behind Shield -->
+            <g stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round">
+              <!-- Sword 1 (Bottom-Left to Top-Right) -->
+              <line x1="34" y1="186" x2="186" y2="34" stroke="#e2e8f0" stroke-width="4.5"/>
+              <line x1="34" y1="186" x2="186" y2="34" stroke="url(#goldGrad)" stroke-width="1.5"/>
+              <!-- Hilt 1 -->
+              <line x1="44" y1="158" x2="62" y2="176" stroke="url(#goldGrad)" stroke-width="4"/>
+              <circle cx="32" cy="188" r="4" fill="url(#goldGrad)"/>
+
+              <!-- Sword 2 (Bottom-Right to Top-Left) -->
+              <line x1="186" y1="186" x2="34" y2="34" stroke="#e2e8f0" stroke-width="4.5"/>
+              <line x1="186" y1="186" x2="34" y2="34" stroke="url(#goldGrad)" stroke-width="1.5"/>
+              <!-- Hilt 2 -->
+              <line x1="176" y1="158" x2="158" y2="176" stroke="url(#goldGrad)" stroke-width="4"/>
+              <circle cx="188" cy="188" r="4" fill="url(#goldGrad)"/>
+            </g>
+
+            <!-- Laurel Wreath Left & Right -->
+            <path d="M58 168 C34 146, 28 110, 42 74 C45 92, 48 115, 62 142 Z" fill="url(#goldGrad)" opacity="0.85"/>
+            <path d="M162 168 C186 146, 192 110, 178 74 C175 92, 172 115, 158 142 Z" fill="url(#goldGrad)" opacity="0.85"/>
+
+            <!-- Central Heraldic War Shield -->
+            <path d="M56 46 L110 32 L164 46 L164 114 C164 152, 110 182, 110 182 C110 182, 56 152, 56 114 Z"
+                  fill="url(#shieldBg)" stroke="url(#goldGrad)" stroke-width="4"/>
+
+            <!-- Inner Crimson Chevron & Tactical Grid inside Shield -->
+            <path d="M64 53 L110 41 L156 53 L156 112 C156 144, 110 171, 110 171 C110 171, 64 144, 64 112 Z"
+                  fill="none" stroke="url(#crimsonGrad)" stroke-width="2"/>
+            <polygon points="64,108 110,82 156,108 156,122 110,96 64,122" fill="url(#crimsonGrad)" opacity="0.85"/>
+
+            <!-- Stylized Eagle / War Wings & Compass Star -->
+            <path d="M72 78 L98 86 L110 66 L122 86 L148 78 L128 98 L110 92 L92 98 Z" fill="url(#goldGrad)"/>
+            <!-- Central Compass / Targeting Reticle -->
+            <circle cx="110" cy="128" r="18" fill="none" stroke="url(#goldGrad)" stroke-width="1.8"/>
+            <polygon points="110,106 114,124 132,128 114,132 110,150 106,132 88,128 106,124" fill="url(#goldGrad)"/>
+            <circle cx="110" cy="128" r="3.5" fill="#dc2626"/>
+
+            <!-- Top Command Crown / Battlement Turret -->
+            <path d="M88 32 L88 20 L97 20 L97 25 L105 25 L105 18 L115 18 L115 25 L123 25 L123 20 L132 20 L132 32 Z" fill="url(#goldGrad)"/>
+
+            <!-- Bottom Scroll Banner -->
+            <path d="M44 176 Q110 196 176 176 L170 192 Q110 210 50 192 Z" fill="url(#crimsonGrad)" stroke="url(#goldGrad)" stroke-width="1.5"/>
+            <text x="110" y="191" text-anchor="middle" fill="#f8e08e" font-family="Cinzel, serif" font-weight="800" font-size="11" letter-spacing="2.5">VIWSD • APEX</text>
+          </svg>
+        </div>
+
+        <!-- Institute Title & Motto -->
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-command-gold/15 border border-command-gold/40 text-command-goldLight text-[11px] font-mono uppercase tracking-widest mb-1.5">
+            <span>SUPREME STRATEGIC DEFENSE &amp; POLICING RESEARCH DIRECTORATE</span>
+          </div>
+          <h1 class="font-display text-xl sm:text-2xl md:text-3xl lg:text-[32px] font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-command-gold to-amber-300 leading-tight">
+            VANGUARD INSTITUTE OF WARFARE &amp; STRATEGIC DOCTRINE
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1 font-medium tracking-wide">
+            Autonomous Defense Think-Tank, Joint Operations Doctrine &amp; Law Enforcement Tactical Research Portal
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Command Quick Metrics & Mobile Menu Trigger -->
+      <div class="flex items-center gap-3 self-stretch lg:self-center justify-between lg:justify-end border-t lg:border-t-0 border-slate-800 pt-3 lg:pt-0">
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center">
+          <div class="bg-command-900/90 border border-slate-700/80 rounded px-2.5 py-1.5">
+            <div class="text-[10px] font-mono text-slate-400 uppercase">DIVISIONS</div>
+            <div class="text-sm font-bold text-command-gold font-mono">06 ACTIVE</div>
+          </div>
+          <div class="bg-command-900/90 border border-slate-700/80 rounded px-2.5 py-1.5">
+            <div class="text-[10px] font-mono text-slate-400 uppercase">REVIEW BOARD</div>
+            <div class="text-sm font-bold text-command-radar font-mono">ONLINE</div>
+          </div>
+          <div class="bg-command-900/90 border border-slate-700/80 rounded px-2.5 py-1.5">
+            <div class="text-[10px] font-mono text-slate-400 uppercase">CLEARANCE</div>
+            <div class="text-sm font-bold text-amber-400 font-mono">TIER-I</div>
+          </div>
+        </div>
+
+        <!-- Mobile Sidebar Toggle Button -->
+        <button id="mobile-menu-btn" onclick="toggleMobileSidebar()" class="lg:hidden p-2.5 rounded-lg bg-command-800 border border-command-gold/40 text-command-gold hover:bg-command-700 transition" aria-label="Toggle Directorate Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- HORIZONTAL TOP NAVIGATION TABS (SYNCHRONIZED WITH LEFT SIDEBAR) -->
+    <nav aria-label="Primary Horizontal Warfare Tabs" class="bg-command-950/95 border-t border-slate-800/90">
+      <div class="max-w-[1600px] mx-auto px-2 sm:px-6">
+        <div id="horizontal-tabs" class="flex items-center overflow-x-auto no-scrollbar divide-x divide-slate-800/60">
+          <!-- Populated dynamically via JS for guaranteed 1:1 sync with Left Menu -->
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN WORKSPACE CONTAINER: LEFT SIDE MENU + MAIN DOCTRINAL CONTENT -->
+  <div class="flex-1 max-w-[1600px] w-full mx-auto flex relative">
+
+    <!-- LEFT-HAND SIDE NAVIGATION MENU (DESKTOP PERSISTENT + MOBILE DRAWER) -->
+    <aside id="left-sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-command-900/98 border-r border-command-gold/25 transform -translate-x-full lg:translate-x-0 lg:static lg:block transition-transform duration-200 ease-in-out flex flex-col shrink-0">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <div class="text-[10px] font-mono uppercase tracking-widest text-command-gold">DIRECTORATE INDEX</div>
+          <div class="text-xs font-semibold text-slate-300">Warfare &amp; Policing Divisions</div>
+        </div>
+        <button onclick="toggleMobileSidebar()" class="lg:hidden text-slate-400 hover:text-white p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Left Menu Items -->
+      <div id="sidebar-menu" class="p-2.5 space-y-1 flex-1 overflow-y-auto">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Sidebar Command Status Box -->
+      <div class="p-4 m-3 rounded-lg bg-command-950/90 border border-command-gold/25 text-xs space-y-2">
+        <div class="flex items-center justify-between font-mono text-[11px]">
+          <span class="text-command-gold font-bold">PEER REVIEW DESK</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-700/50">OPEN</span>
+        </div>
+        <p class="text-slate-400 leading-relaxed text-[11px]">
+          Submit doctrinal monographs, policing whitepapers, and operational analyses directly inside each division tab.
+        </p>
+        <div class="pt-1 border-t border-slate-800 flex items-center justify-between text-[10px] font-mono text-slate-400">
+          <span>LEAD NOMINEE:</span>
+          <span class="text-amber-300 font-semibold">R. BISWAS</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Backdrop for mobile drawer -->
+    <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/70 z-30 hidden lg:hidden"></div>
+
+    <!-- MAIN CONTENT VIEWPORT -->
+    <main id="main-content" class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 space-y-8">
+      <!-- Dynamic Tab Content Injected Here -->
+    </main>
+  </div>
+
+  <!-- COMMAND FOOTER -->
+  <footer class="bg-command-950 border-t border-command-gold/30 mt-12">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-command-gold"></span>
+        <span class="font-display font-bold text-slate-200 tracking-wider">VANGUARD INSTITUTE OF WARFARE &amp; STRATEGIC DOCTRINE (VIWSD)</span>
+      </div>
+      <div class="text-center md:text-right font-mono text-[11px] text-slate-400">
+        NON-DEGREE INDEPENDENT STRATEGIC RESEARCH &amp; DOCTRINAL REVIEW BODY • ALL SUBMISSIONS LOGGED &amp; ARCHIVED
+      </div>
+    </div>
+  </footer>
+
+  <!-- GLOBAL NOTIFICATION TOAST / MODAL FEEDBACK -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-md w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- JAVASCRIPT ARCHITECTURE: DATA, DIAGRAMS, TABS, UPLOAD & FORM HANDLERS -->
+  <script>
+    // =========================================================================
+    // 1. LIVE ZULU (UTC) TACTICAL CLOCK
+    // =========================================================================
+    function updateZuluClock() {
+      const now = new Date();
+      const iso = now.toISOString().replace('T', ' ').substring(0, 19) + 'Z';
+      const el = document.getElementById('zulu-clock');
+      if (el) el.textContent = 'UTC ' + iso;
+    }
+    setInterval(updateZuluClock, 1000);
+    updateZuluClock();
+
+    // =========================================================================
+    // 2. TOAST NOTIFICATION SYSTEM (NO ALERT() USED)
+    // =========================================================================
+    function showToast(title, message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const id = 'toast-' + Date.now();
+      const borderColor = type === 'success' ? 'border-emerald-500/70' : type === 'warning' ? 'border-amber-500/70' : 'border-red-500/70';
+      const badgeColor = type === 'success' ? 'bg-emerald-500/20 text-emerald-300' : type === 'warning' ? 'bg-amber-500/20 text-amber-300' : 'bg-red-500/20 text-red-300';
+
+      const toast = document.createElement('div');
+      toast.id = id;
+      toast.className = `pointer-events-auto bg-command-900 border ${borderColor} rounded-lg p-4 shadow-2xl text-slate-100 fade-in flex items-start justify-between gap-3`;
+      toast.innerHTML = `
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase ${badgeColor}">${type.toUpperCase()}</span>
+            <h4 class="font-bold text-sm text-white">${title}</h4>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">${message}</p>
+        </div>
+        <button onclick="document.getElementById('${id}').remove()" class="text-slate-400 hover:text-white text-sm font-bold px-1">&times;</button>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        const target = document.getElementById(id);
+        if (target) target.remove();
+      }, 6500);
+    }
+
+    // =========================================================================
+    // 3. CUSTOM INLINE SVG TACTICAL DIAGRAMS FOR EACH DIVISION
+    // =========================================================================
+    const DIAGRAMS = {
+      c2: `
+        <svg viewBox="0 0 820 340" class="w-full h-auto rounded-lg bg-command-950 border border-slate-800 p-2" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d4af37"/>
+            </marker>
+            <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+            </marker>
+          </defs>
+          <text x="20" y="26" fill="#d4af37" font-family="JetBrains Mono, monospace" font-size="12" font-weight="bold">FIG 1.1 // MULTI-DOMAIN C2 HIERARCHY &amp; ACCELERATED OODA DECISION LOOP</text>
+
+          <!-- Left: Hierarchical Command Echelons -->
+          <rect x="30" y="50" width="320" height="52" rx="6" fill="#162036" stroke="#d4af37" stroke-width="2"/>
+          <text x="190" y="73" text-anchor="middle" fill="#f3d060" font-family="Inter, sans-serif" font-weight="700" font-size="13">STRATEGIC COMMAND AUTHORITY</text>
+          <text x="190" y="90" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">National Security / Joint Chiefs / Policing HQ</text>
+
+          <line x1="190" y1="102" x2="190" y2="132" stroke="#d4af37" stroke-width="2" marker-end="url(#arrowGold)"/>
+
+          <rect x="30" y="135" width="320" height="52" rx="6" fill="#162036" stroke="#38bdf8" stroke-width="1.8"/>
+          <text x="190" y="158" text-anchor="middle" fill="#7dd3fc" font-family="Inter, sans-serif" font-weight="700" font-size="13">OPERATIONAL THEATER C2 NODE</text>
+          <text x="190" y="175" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">Joint Task Force / Unified Incident Command</text>
+
+          <line x1="110" y1="187" x2="95" y2="222" stroke="#d4af37" stroke-width="2" marker-end="url(#arrowGold)"/>
+          <line x1="270" y1="187" x2="285" y2="222" stroke="#d4af37" stroke-width="2" marker-end="url(#arrowGold)"/>
+
+          <rect x="20" y="226" width="155" height="68" rx="6" fill="#101728" stroke="#10b981" stroke-width="1.5"/>
+          <text x="97" y="250" text-anchor="middle" fill="#34d399" font-family="Inter, sans-serif" font-weight="700" font-size="12">TACTICAL UNITS</text>
+          <text x="97" y="267" text-anchor="middle" fill="#cbd5e1" font-size="10">Brigade / Battalion</text>
+          <text x="97" y="281" text-anchor="middle" fill="#94a3b8" font-size="9">Mission Command Execution</text>
+
+          <rect x="205" y="226" width="160" height="68" rx="6" fill="#101728" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="285" y="250" text-anchor="middle" fill="#fbbf24" font-family="Inter, sans-serif" font-weight="700" font-size="12">POLICING / SWAT</text>
+          <text x="285" y="267" text-anchor="middle" fill="#cbd5e1" font-size="10">Paramilitary &amp; Metro Ops</text>
+          <text x="285" y="281" text-anchor="middle" fill="#94a3b8" font-size="9">Sector Containment &amp; Response</text>
+
+          <!-- Right: OODA Loop Cycle -->
+          <rect x="415" y="46" width="380" height="262" rx="10" fill="#0b101d" stroke="#334155" stroke-width="1.5"/>
+          <text x="605" y="70" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12">BOYD'S OODA DECISION CYCLE</text>
+
+          <!-- Observe -->
+          <rect x="545" y="86" width="120" height="42" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="605" y="106" text-anchor="middle" fill="#38bdf8" font-weight="700" font-size="12">1. OBSERVE</text>
+          <text x="605" y="120" text-anchor="middle" fill="#94a3b8" font-size="9">Sensors &amp; Field Feeds</text>
+
+          <!-- Orient -->
+          <rect x="665" y="160" width="115" height="44" rx="6" fill="#1e293b" stroke="#d4af37" stroke-width="2"/>
+          <text x="722" y="180" text-anchor="middle" fill="#f3d060" font-weight="700" font-size="12">2. ORIENT</text>
+          <text x="722" y="194" text-anchor="middle" fill="#94a3b8" font-size="9">Threat Synthesis</text>
+
+          <!-- Decide -->
+          <rect x="545" y="236" width="120" height="42" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+          <text x="605" y="256" text-anchor="middle" fill="#34d399" font-weight="700" font-size="12">3. DECIDE</text>
+          <text x="605" y="270" text-anchor="middle" fill="#94a3b8" font-size="9">Directive / ROE</text>
+
+          <!-- Act -->
+          <rect x="430" y="160" width="115" height="44" rx="6" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+          <text x="487" y="180" text-anchor="middle" fill="#f87171" font-weight="700" font-size="12">4. ACT</text>
+          <text x="487" y="194" text-anchor="middle" fill="#94a3b8" font-size="9">Kinetic / Policing Ops</text>
+
+          <!-- Connecting Arrows -->
+          <path d="M 665 107 Q 722 107 722 155" fill="none" stroke="#d4af37" stroke-width="2" marker-end="url(#arrowGold)"/>
+          <path d="M 722 204 Q 722 257 670 257" fill="none" stroke="#d4af37" stroke-width="2" marker-end="url(#arrowGold)"/>
+          <path d="M 545 257 Q 487 257 487 209" fill="none" stroke="#ef4444" stroke-width="2" marker-end="url(#arrowRed)"/>
+          <path d="M 487 160 Q 487 107 540 107" fill="none" stroke="#d4af37" stroke-width="2" marker-end="url(#arrowGold)"/>
+
+          <circle cx="605" cy="182" r="28" fill="#162036" stroke="#d4af37" stroke-dasharray="3 2"/>
+          <text x="605" y="179" text-anchor="middle" fill="#f3d060" font-family="JetBrains Mono, monospace" font-size="9" font-weight="bold">TEMPO</text>
+          <text x="605" y="191" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="8">ADVANTAGE</text>
+        </svg>
+      `,
+      isr: `
+        <svg viewBox="0 0 820 330" class="w-full h-auto rounded-lg bg-command-950 border border-slate-800 p-2" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            </marker>
+          </defs>
+          <text x="20" y="26" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="12" font-weight="bold">FIG 2.1 // MULTI-INT COLLECTION &amp; SENSOR-TO-SHOOTER FUSION ARCHITECTURE</text>
+
+          <!-- Column 1: Multi-INT Sensors -->
+          <rect x="25" y="50" width="185" height="46" rx="5" fill="#101728" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="117" y="70" text-anchor="middle" fill="#7dd3fc" font-weight="700" font-size="11">GEOINT / IMINT</text>
+          <text x="117" y="85" text-anchor="middle" fill="#94a3b8" font-size="9">LEO Satellites, SAR, UAV Electro-Optical</text>
+
+          <rect x="25" y="108" width="185" height="46" rx="5" fill="#101728" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="117" y="128" text-anchor="middle" fill="#7dd3fc" font-weight="700" font-size="11">SIGINT / ELINT</text>
+          <text x="117" y="143" text-anchor="middle" fill="#94a3b8" font-size="9">RF Intercept, Emitter Geolocation</text>
+
+          <rect x="25" y="166" width="185" height="46" rx="5" fill="#101728" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="117" y="186" text-anchor="middle" fill="#7dd3fc" font-weight="700" font-size="11">HUMINT &amp; OSINT</text>
+          <text x="117" y="201" text-anchor="middle" fill="#94a3b8" font-size="9">Field Informants, Digital Forensics</text>
+
+          <rect x="25" y="224" width="185" height="46" rx="5" fill="#101728" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="117" y="244" text-anchor="middle" fill="#7dd3fc" font-weight="700" font-size="11">MASINT / BIOMETRICS</text>
+          <text x="117" y="259" text-anchor="middle" fill="#94a3b8" font-size="9">Acoustic, Seismic, Border Watchlists</text>
+
+          <!-- Arrows to Fusion Core -->
+          <line x1="210" y1="73" x2="285" y2="145" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowCyan)"/>
+          <line x1="210" y1="131" x2="285" y2="155" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowCyan)"/>
+          <line x1="210" y1="189" x2="285" y2="170" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowCyan)"/>
+          <line x1="210" y1="247" x2="285" y2="182" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowCyan)"/>
+
+          <!-- Column 2: All-Source Fusion Engine -->
+          <rect x="292" y="88" width="220" height="145" rx="10" fill="#162036" stroke="#d4af37" stroke-width="2.5"/>
+          <text x="402" y="116" text-anchor="middle" fill="#f3d060" font-weight="800" font-size="13">ALL-SOURCE ISR</text>
+          <text x="402" y="133" text-anchor="middle" fill="#f3d060" font-weight="800" font-size="13">FUSION ENGINE</text>
+          <line x1="315" y1="145" x2="489" y2="145" stroke="#334155"/>
+          <text x="402" y="165" text-anchor="middle" fill="#cbd5e1" font-size="10">• Cross-Cueing &amp; Pattern-of-Life</text>
+          <text x="402" y="183" text-anchor="middle" fill="#cbd5e1" font-size="10">• AI Anomaly &amp; Target Recognition</text>
+          <text x="402" y="201" text-anchor="middle" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="10">LATENCY: &lt; 45 SECONDS</text>
+
+          <!-- Arrows to Actionable Outputs -->
+          <line x1="512" y1="135" x2="585" y2="95" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+          <line x1="512" y1="160" x2="585" y2="160" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+          <line x1="512" y1="185" x2="585" y2="225" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+
+          <!-- Column 3: Actionable Outputs -->
+          <rect x="592" y="65" width="200" height="52" rx="6" fill="#1e1b2e" stroke="#ef4444" stroke-width="1.8"/>
+          <text x="692" y="87" text-anchor="middle" fill="#fca5a5" font-weight="700" font-size="11">PRECISION TARGETING</text>
+          <text x="692" y="103" text-anchor="middle" fill="#94a3b8" font-size="9">Dynamic Kill-Chain Mensuration</text>
+
+          <rect x="592" y="134" width="200" height="52" rx="6" fill="#102622" stroke="#10b981" stroke-width="1.8"/>
+          <text x="692" y="156" text-anchor="middle" fill="#6ee7b7" font-weight="700" font-size="11">COMMON OPERATING PIC</text>
+          <text x="692" y="172" text-anchor="middle" fill="#94a3b8" font-size="9">Real-Time Blue/Red Force Tracking</text>
+
+          <rect x="592" y="203" width="200" height="52" rx="6" fill="#241c11" stroke="#f59e0b" stroke-width="1.8"/>
+          <text x="692" y="225" text-anchor="middle" fill="#fcd34d" font-weight="700" font-size="11">TACTICAL POLICING INTERDICT</text>
+          <text x="692" y="241" text-anchor="middle" fill="#94a3b8" font-size="9">High-Value Target Warrant Execution</text>
+
+          <!-- Feedback Loop -->
+          <path d="M 692 255 L 692 298 L 117 298 L 117 274" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowCyan)"/>
+          <text x="402" y="292" text-anchor="middle" fill="#d4af37" font-family="JetBrains Mono, monospace" font-size="10">BATTLE DAMAGE ASSESSMENT (BDA) &amp; RE-TASKING FEEDBACK LOOP</text>
+        </svg>
+      `,
+      tactics: `
+        <svg viewBox="0 0 820 330" class="w-full h-auto rounded-lg bg-command-950 border border-slate-800 p-2" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            </marker>
+            <marker id="arrowGold2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f3d060"/>
+            </marker>
+          </defs>
+          <text x="20" y="26" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="12" font-weight="bold">FIG 3.1 // COMBINED ARMS FIX-AND-FLANK MANEUVER &amp; URBAN CORDON SCHEMATIC</text>
+
+          <!-- Left Half: Military Combined Arms Maneuver -->
+          <rect x="20" y="42" width="380" height="270" rx="8" fill="#0b1220" stroke="#1e293b"/>
+          <text x="210" y="64" text-anchor="middle" fill="#e2e8f0" font-weight="700" font-size="11">A. ASYMMETRIC FLANKING &amp; ENVELOPMENT</text>
+
+          <!-- Red Force Objective -->
+          <polygon points="210,90 255,115 210,140 165,115" fill="#7f1d1d" stroke="#ef4444" stroke-width="2"/>
+          <text x="210" y="119" text-anchor="middle" fill="#fecaca" font-weight="700" font-size="10">ADVERSARY</text>
+
+          <!-- Blue Fixing Force -->
+          <rect x="165" y="230" width="90" height="34" rx="4" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
+          <text x="210" y="251" text-anchor="middle" fill="#dbeafe" font-weight="700" font-size="10">FIXING FORCE</text>
+          <line x1="210" y1="230" x2="210" y2="148" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#arrowBlue)"/>
+          <text x="210" y="192" text-anchor="middle" fill="#7dd3fc" font-size="9">Suppressive Fix</text>
+
+          <!-- Blue Main Effort Envelopment -->
+          <rect x="45" y="230" width="85" height="34" rx="4" fill="#14532d" stroke="#34d399" stroke-width="2"/>
+          <text x="87" y="251" text-anchor="middle" fill="#d1fae5" font-weight="700" font-size="10">MAIN EFFORT</text>
+          <path d="M 87 230 Q 45 140 158 115" fill="none" stroke="#f3d060" stroke-width="3" marker-end="url(#arrowGold2)"/>
+          <text x="72" y="145" fill="#f3d060" font-weight="700" font-size="9">Deep Flank</text>
+
+          <!-- Reconnaissance Screen -->
+          <rect x="290" y="230" width="85" height="34" rx="4" fill="#312e81" stroke="#a5b4fc" stroke-width="1.5"/>
+          <text x="332" y="251" text-anchor="middle" fill="#e0e7ff" font-weight="700" font-size="10">RECON / EW</text>
+          <path d="M 332 230 Q 360 155 262 118" fill="none" stroke="#a5b4fc" stroke-width="1.8" stroke-dasharray="3 3" marker-end="url(#arrowBlue)"/>
+
+          <!-- Right Half: Urban Policing Cordon & Breach -->
+          <rect x="420" y="42" width="380" height="270" rx="8" fill="#0b1220" stroke="#1e293b"/>
+          <text x="610" y="64" text-anchor="middle" fill="#e2e8f0" font-weight="700" font-size="11">B. URBAN POLICING CONCENTRIC CONTAINMENT</text>
+
+          <!-- Outer Perimeter -->
+          <circle cx="610" cy="180" r="95" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="610" y="80" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="700">OUTER CORDON (TRAFFIC &amp; CROWD ISOLATION)</text>
+
+          <!-- Inner Tactical Perimeter -->
+          <circle cx="610" cy="180" r="58" fill="rgba(56, 189, 248, 0.08)" stroke="#38bdf8" stroke-width="2"/>
+          <text x="610" y="117" text-anchor="middle" fill="#7dd3fc" font-size="9" font-weight="700">INNER PERIMETER (SNIPER / OVERWATCH)</text>
+
+          <!-- Hot Zone Target Structure -->
+          <rect x="582" y="156" width="56" height="48" rx="4" fill="#7f1d1d" stroke="#ef4444" stroke-width="2"/>
+          <text x="610" y="184" text-anchor="middle" fill="#fecaca" font-weight="700" font-size="10">HOT ZONE</text>
+
+          <!-- Entry Vector -->
+          <line x1="520" y1="240" x2="578" y2="198" stroke="#10b981" stroke-width="3" marker-end="url(#arrowGold2)"/>
+          <text x="495" y="255" fill="#34d399" font-weight="700" font-size="9">Dynamic Breach Team</text>
+        </svg>
+      `,
+      logistics: `
+        <svg viewBox="0 0 820 320" class="w-full h-auto rounded-lg bg-command-950 border border-slate-800 p-2" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+            </marker>
+          </defs>
+          <text x="20" y="26" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="12" font-weight="bold">FIG 4.1 // CONTESTED LOGISTICS HUB-AND-SPOKE &amp; PREDICTIVE SUSTAINMENT NETWORK</text>
+
+          <!-- Strategic Base -->
+          <rect x="25" y="95" width="165" height="120" rx="8" fill="#162036" stroke="#d4af37" stroke-width="2"/>
+          <text x="107" y="122" text-anchor="middle" fill="#f3d060" font-weight="800" font-size="12">STRATEGIC DEPOT</text>
+          <text x="107" y="140" text-anchor="middle" fill="#94a3b8" font-size="9">National Industrial Base</text>
+          <text x="107" y="162" text-anchor="middle" fill="#cbd5e1" font-size="9">• Class I-IX Stockpiles</text>
+          <text x="107" y="178" text-anchor="middle" fill="#cbd5e1" font-size="9">• Strategic Air/Sea Lift</text>
+          <text x="107" y="194" text-anchor="middle" fill="#cbd5e1" font-size="9">• AI Demand Forecasting</text>
+
+          <line x1="190" y1="155" x2="275" y2="155" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrowAmber)"/>
+          <text x="232" y="145" text-anchor="middle" fill="#fbbf24" font-size="9">Bulk LOC</text>
+
+          <!-- Theater Sustainment Hub -->
+          <rect x="282" y="80" width="185" height="150" rx="8" fill="#101728" stroke="#38bdf8" stroke-width="2"/>
+          <text x="374" y="106" text-anchor="middle" fill="#7dd3fc" font-weight="800" font-size="12">THEATER LOGISTICS HUB</text>
+          <text x="374" y="123" text-anchor="middle" fill="#94a3b8" font-size="9">Dispersed &amp; Hardened Nodes</text>
+          <rect x="298" y="135" width="153" height="24" rx="4" fill="#1e293b"/>
+          <text x="374" y="151" text-anchor="middle" fill="#e2e8f0" font-size="9">Ordnance &amp; Fuel Blending</text>
+          <rect x="298" y="165" width="153" height="24" rx="4" fill="#1e293b"/>
+          <text x="374" y="181" text-anchor="middle" fill="#e2e8f0" font-size="9">Field Maintenance &amp; Additive Mfg</text>
+          <rect x="298" y="195" width="153" height="24" rx="4" fill="#1e293b"/>
+          <text x="374" y="211" text-anchor="middle" fill="#e2e8f0" font-size="9">Role-3 Trauma &amp; MEDEVAC</text>
+
+          <!-- Spokes to Forward Units -->
+          <line x1="467" y1="115" x2="565" y2="75" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowAmber)"/>
+          <line x1="467" y1="155" x2="565" y2="155" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowAmber)"/>
+          <line x1="467" y1="195" x2="565" y2="235" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowAmber)"/>
+
+          <rect x="572" y="48" width="215" height="52" rx="6" fill="#102622" stroke="#10b981" stroke-width="1.5"/>
+          <text x="679" y="70" text-anchor="middle" fill="#6ee7b7" font-weight="700" font-size="11">FORWARD COMBAT BRIGADES</text>
+          <text x="679" y="86" text-anchor="middle" fill="#94a3b8" font-size="9">Autonomous Convoy &amp; Aerial Drop</text>
+
+          <rect x="572" y="129" width="215" height="52" rx="6" fill="#102622" stroke="#10b981" stroke-width="1.5"/>
+          <text x="679" y="151" text-anchor="middle" fill="#6ee7b7" font-weight="700" font-size="11">RAPID POLICING TASK FORCES</text>
+          <text x="679" y="167" text-anchor="middle" fill="#94a3b8" font-size="9">Riot Gear, Tactical Fleet &amp; Comms</text>
+
+          <rect x="572" y="210" width="215" height="52" rx="6" fill="#102622" stroke="#10b981" stroke-width="1.5"/>
+          <text x="679" y="232" text-anchor="middle" fill="#6ee7b7" font-weight="700" font-size="11">REMOTE BORDER OUTPOSTS</text>
+          <text x="679" y="248" text-anchor="middle" fill="#94a3b8" font-size="9">Micro-Grid Energy &amp; Water Autonomy</text>
+
+          <!-- Telemetry Return -->
+          <path d="M 679 262 L 679 294 L 107 294 L 107 220" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrowAmber)"/>
+          <text x="390" y="288" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9">REAL-TIME CONSUMPTION TELEMETRY &amp; ZERO-TRUST SUPPLY CHAIN AUDIT</text>
+        </svg>
+      `,
+      firepower: `
+        <svg viewBox="0 0 820 330" class="w-full h-auto rounded-lg bg-command-950 border border-slate-800 p-2" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowCrimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+            </marker>
+          </defs>
+          <text x="20" y="26" fill="#ef4444" font-family="JetBrains Mono, monospace" font-size="12" font-weight="bold">FIG 5.1 // LAYERED FIRES COORDINATION, DECONFLICTION &amp; PROPORTIONALITY SPECTRUM</text>
+
+          <!-- Trajectory Arcs -->
+          <rect x="25" y="48" width="490" height="255" rx="8" fill="#0b101d" stroke="#1e293b"/>
+
+          <!-- Shooter Platform -->
+          <rect x="42" y="235" width="110" height="48" rx="5" fill="#162036" stroke="#d4af37" stroke-width="2"/>
+          <text x="97" y="256" text-anchor="middle" fill="#f3d060" font-weight="700" font-size="10">JOINT FIRES</text>
+          <text x="97" y="271" text-anchor="middle" fill="#cbd5e1" font-size="9">Artillery / Air / Cyber</text>
+
+          <!-- Target Zone -->
+          <circle cx="445" cy="248" r="32" fill="rgba(239, 68, 68, 0.15)" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 2"/>
+          <circle cx="445" cy="248" r="10" fill="#ef4444"/>
+          <text x="445" y="292" text-anchor="middle" fill="#fca5a5" font-weight="700" font-size="10">ENGAGEMENT BOX</text>
+
+          <!-- High Altitude Stand-off Arc -->
+          <path d="M 97 235 Q 270 45 440 225" fill="none" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arrowCrimson)"/>
+          <text x="265" y="108" text-anchor="middle" fill="#fca5a5" font-weight="700" font-size="10">DEEP PRECISION STRIKE (STAND-OFF / HYPERSONIC)</text>
+
+          <!-- Mid Indirect Arc -->
+          <path d="M 135 235 Q 275 125 430 235" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowCrimson)"/>
+          <text x="275" y="168" text-anchor="middle" fill="#fcd34d" font-size="10">INDIRECT TUBE &amp; ROCKET ARTILLERY</text>
+
+          <!-- Direct / Non-Lethal Line -->
+          <line x1="152" y1="255" x2="410" y2="250" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCrimson)"/>
+          <text x="280" y="244" text-anchor="middle" fill="#7dd3fc" font-size="9">DIRECT FIRE / LESS-LETHAL POLICING OVERWATCH</text>
+
+          <!-- Right Panel: Fires Control & ROE -->
+          <rect x="535" y="48" width="260" height="255" rx="8" fill="#101728" stroke="#d4af37" stroke-width="1.5"/>
+          <text x="665" y="74" text-anchor="middle" fill="#f3d060" font-weight="800" font-size="12">FIRES CLEARANCE PROTOCOL</text>
+
+          <rect x="552" y="90" width="226" height="44" rx="5" fill="#1e293b"/>
+          <text x="665" y="109" text-anchor="middle" fill="#e2e8f0" font-weight="700" font-size="10">1. AIRSPACE DECONFLICTION</text>
+          <text x="665" y="124" text-anchor="middle" fill="#94a3b8" font-size="9">ROZ / ACA / UAV Corridor Check</text>
+
+          <rect x="552" y="144" width="226" height="44" rx="5" fill="#1e293b"/>
+          <text x="665" y="163" text-anchor="middle" fill="#e2e8f0" font-weight="700" font-size="10">2. COLLATERAL DAMAGE EST (CDE)</text>
+          <text x="665" y="178" text-anchor="middle" fill="#94a3b8" font-size="9">Civilian Infrastructure &amp; ROE Audit</text>
+
+          <rect x="552" y="198" width="226" height="44" rx="5" fill="#1e293b"/>
+          <text x="665" y="217" text-anchor="middle" fill="#e2e8f0" font-weight="700" font-size="10">3. ESCALATION OF FORCE (EOF)</text>
+          <text x="665" y="232" text-anchor="middle" fill="#94a3b8" font-size="9">Acoustic/LRAD &rarr; Kinetic Precision</text>
+
+          <rect x="552" y="252" width="226" height="36" rx="5" fill="#7f1d1d" stroke="#ef4444"/>
+          <text x="665" y="274" text-anchor="middle" fill="#fecaca" font-family="JetBrains Mono, monospace" font-weight="700" font-size="10">AUTHORIZED FIRES RELEASE</text>
+        </svg>
+      `,
+      ci: `
+        <svg viewBox="0 0 820 330" class="w-full h-auto rounded-lg bg-command-950 border border-slate-800 p-2" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#c084fc"/>
+            </marker>
+          </defs>
+          <text x="20" y="26" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="12" font-weight="bold">FIG 6.1 // COUNTER-INTELLIGENCE DEFENSE-IN-DEPTH, OPSEC &amp; MOLE NEUTRALIZATION MATRIX</text>
+
+          <!-- Concentric Defense Rings -->
+          <rect x="25" y="45" width="440" height="265" rx="8" fill="#0b101d" stroke="#1e293b"/>
+          <circle cx="245" cy="178" r="115" fill="rgba(192, 132, 252, 0.05)" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <text x="245" y="78" text-anchor="middle" fill="#d8b4fe" font-size="9" font-weight="700">PERIMETER 1: CYBER / TSCM / SIGNAL HARDENING</text>
+
+          <circle cx="245" cy="178" r="80" fill="rgba(56, 189, 248, 0.07)" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="245" y="114" text-anchor="middle" fill="#7dd3fc" font-size="9" font-weight="700">PERIMETER 2: INSIDER VETTING &amp; BEHAVIORAL AUDIT</text>
+
+          <circle cx="245" cy="178" r="44" fill="#162036" stroke="#d4af37" stroke-width="2.5"/>
+          <text x="245" y="175" text-anchor="middle" fill="#f3d060" font-weight="800" font-size="10">SOVEREIGN</text>
+          <text x="245" y="188" text-anchor="middle" fill="#f3d060" font-weight="800" font-size="10">SECRETS</text>
+
+          <!-- Hostile Probe Blocked -->
+          <line x1="45" y1="95" x2="145" y2="142" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arrowPurple)"/>
+          <rect x="34" y="65" width="110" height="26" rx="4" fill="#7f1d1d"/>
+          <text x="89" y="82" text-anchor="middle" fill="#fecaca" font-size="9" font-weight="700">HOSTILE ESPIONAGE</text>
+
+          <!-- Right Workflow: CI Operations -->
+          <rect x="485" y="45" width="310" height="265" rx="8" fill="#101728" stroke="#c084fc" stroke-width="1.5"/>
+          <text x="640" y="70" text-anchor="middle" fill="#e9d5ff" font-weight="800" font-size="12">OFFENSIVE &amp; DEFENSIVE CI PIPELINE</text>
+
+          <rect x="505" y="85" width="270" height="44" rx="5" fill="#1e293b" stroke="#c084fc" stroke-width="1"/>
+          <text x="640" y="104" text-anchor="middle" fill="#f3e8ff" font-weight="700" font-size="10">DETECT: ANOMALY &amp; LEAK TRIAGE</text>
+          <text x="640" y="119" text-anchor="middle" fill="#94a3b8" font-size="9">Canary Tokens, Access Logs &amp; Surveillance Detection</text>
+
+          <line x1="640" y1="129" x2="640" y2="146" stroke="#c084fc" stroke-width="2" marker-end="url(#arrowPurple)"/>
+
+          <rect x="505" y="148" width="270" height="44" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+          <text x="640" y="167" text-anchor="middle" fill="#e0f2fe" font-weight="700" font-size="10">EXPLOIT: DOUBLE-AGENT &amp; DECEPTION</text>
+          <text x="640" y="182" text-anchor="middle" fill="#94a3b8" font-size="9">Controlled Disinformation &amp; Network Mapping</text>
+
+          <line x1="640" y1="192" x2="640" y2="209" stroke="#c084fc" stroke-width="2" marker-end="url(#arrowPurple)"/>
+
+          <rect x="505" y="211" width="270" height="44" rx="5" fill="#1e293b" stroke="#10b981" stroke-width="1"/>
+          <text x="640" y="230" text-anchor="middle" fill="#d1fae5" font-weight="700" font-size="10">NEUTRALIZE: INTERDICTION &amp; PROSECUTION</text>
+          <text x="640" y="245" text-anchor="middle" fill="#94a3b8" font-size="9">Counter-Espionage Arrests &amp; Compartment Seal</text>
+
+          <text x="640" y="284" text-anchor="middle" fill="#d4af37" font-family="JetBrains Mono, monospace" font-size="9">ZERO-TRUST COMPARTMENTATION ENFORCED</text>
+        </svg>
+      `
+    };
+
+    // =========================================================================
+    // 4. DIVISION & TAB DEFINITIONS (EXACT REQUIRED ORDER)
+    // =========================================================================
+    const TABS = [
+      {
+        id: 'home',
+        label: 'Home',
+        shortLabel: 'HOME',
+        code: 'HQ-00',
+        category: 'COMMAND',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>`
+      },
+      {
+        id: 'c2',
+        label: 'Command and Control',
+        shortLabel: 'COMMAND & CONTROL',
+        code: 'DIV-01',
+        category: 'DIVISION',
+        subtitle: 'Joint Operational Architecture, Mission Command & Law Enforcement Incident Leadership',
+        diagram: DIAGRAMS.c2,
+        overview: `Command and Control (C2) is the authoritative exercise of direction by a properly designated commander over assigned and attached forces in the accomplishment of the mission. Within modern multi-domain military operations and high-stakes homeland policing, C2 bridges strategic intent with decentralized tactical execution—enabling subordinate leaders to act decisively within commander's intent even under degraded communications.`,
+        guidelines: [
+          { title: 'Mission Command Philosophy', desc: 'Establish clear Commander’s Intent and end-state parameters while delegating tactical execution authority to frontline officers and field commanders.' },
+          { title: 'PACE Communications Redundancy', desc: 'Enforce Primary, Alternate, Contingency, and Emergency (PACE) encrypted comms across satellite, tactical mesh, VHF/UHF, and courier relays.' },
+          { title: 'Unified Incident Command (NIMS/ICS)', desc: 'Synchronize military, paramilitary, and metropolitan police command posts under a single interoperable tactical operations center (TOC).' },
+          { title: 'Decision Tempo Superiority', desc: 'Compress the Observe-Orient-Decide-Act (OODA) loop faster than adversary adaptation cycles to induce systemic command paralysis.' }
+        ],
+        articles: [
+          {
+            ref: 'VIWSD-C2-2026-014',
+            title: 'Decentralized Mission Command in Contested Electromagnetic Environments',
+            author: 'Col. (Ret.) A. V. Deshmukh & Research Fellow S. Nair',
+            abstract: 'Examines resilient C2 node distribution when satellite links and high-frequency data networks face sustained electronic warfare jamming.',
+            body: 'Modern adversaries target centralized headquarters first through RF direction-finding and precision fires. To survive, operational command posts must disaggregate into mobile, low-signature tactical cells capable of autonomous decision-making for up to 72 hours without higher-echelon connectivity. In parallel policing scenarios—such as coordinated multi-site urban terror incidents—precinct commanders require pre-authorized Rules of Engagement (ROE) to execute immediate containment prior to central TOC activation.'
+          },
+          {
+            ref: 'VIWSD-C2-2026-029',
+            title: 'Human-Machine Teaming in Automated Battle Management Systems',
+            author: 'Dr. M. R. Thorne, Senior C2 Systems Analyst',
+            abstract: 'Evaluates cognitive load reduction and ethical human-in-the-loop guardrails for AI-assisted tactical decision aids.',
+            body: 'Algorithmic battle management platforms accelerate threat prioritization across thousands of sensor feeds. However, over-reliance on automated recommendations risks automation bias during ambiguous civil-military emergencies. Doctrinal guidelines mandate explicit confidence intervals, transparent provenance of intelligence inputs, and mandatory human command sign-off prior to kinetic escalation.'
+          }
+        ]
+      },
+      {
+        id: 'isr',
+        label: 'ISR',
+        shortLabel: 'ISR',
+        code: 'DIV-02',
+        category: 'DIVISION',
+        subtitle: 'Intelligence, Surveillance & Reconnaissance — Multi-INT Fusion & Predictive Battlespace Awareness',
+        diagram: DIAGRAMS.isr,
+        overview: `Intelligence, Surveillance, and Reconnaissance (ISR) synchronizes and integrates the planning and operation of sensors, assets, and processing systems in direct support of current and future operations. Across defense and national policing directorates, ISR transforms raw multi-spectral telemetry into verified, actionable foresight—eliminating tactical surprise and exposing illicit networks.`,
+        guidelines: [
+          { title: 'Multi-INT Cross-Cueing', desc: 'Never rely on a single intelligence discipline; corroborate SIGINT intercepts with GEOINT overhead imagery and vetted HUMINT reporting.' },
+          { title: 'Persistent Wide-Area Surveillance', desc: 'Combine high-altitude long-endurance (HALE) UAVs with ground unattended sensors and urban CCTV analytics for continuous pattern-of-life tracking.' },
+          { title: 'Processing, Exploitation & Dissemination (PED)', desc: 'Deploy edge-computing AI at the sensor node to filter noise and transmit high-priority target packages within sub-minute latency.' },
+          { title: 'Lawful Intelligence Governance', desc: 'Maintain strict chain-of-custody, evidentiary admissibility, and statutory oversight when transitioning intelligence into policing operations.' }
+        ],
+        articles: [
+          {
+            ref: 'VIWSD-ISR-2026-008',
+            title: 'Sensor-to-Shooter Compression: Edge AI in Tactical Reconnaissance',
+            author: 'Wg Cdr (Ret.) K. Subramanian',
+            abstract: 'Analyzes onboard synthetic aperture radar (SAR) and electro-optical target classification to bypass bandwidth bottlenecks.',
+            body: 'Traditional ISR architectures suffer from massive bandwidth bottlenecks when streaming raw full-motion video from dozens of unmanned platforms back to rear fusion centers. By embedding neural target-recognition models directly onto tactical reconnaissance payloads, platforms transmit lightweight metadata alerts and high-resolution target chips, reducing detection-to-engagement timelines by over 68%.'
+          },
+          {
+            ref: 'VIWSD-ISR-2026-019',
+            title: 'OSINT & Dark-Web Financial Forensics in Counter-Terror Policing',
+            author: 'Ranjit Biswas CIO CAS CMAS & Cyber Intel Cell',
+            abstract: 'Establishes a structured methodology for correlating open-source telemetry, encrypted messaging metadata, and illicit financial flows.',
+            body: 'Insurgent cells and transnational criminal syndicates leave detectable digital exhaust across commercial logistics, cryptocurrency mixers, and public geospatial platforms. Integrating structured OSINT collection with traditional Special Branch HUMINT enables law enforcement task forces to map sleeper logistics hubs before operational mobilization occurs.'
+          }
+        ]
+      },
+      {
+        id: 'tactics',
+        label: 'Tactics and Maneuver',
+        shortLabel: 'TACTICS & MANEUVER',
+        code: 'DIV-03',
+        category: 'DIVISION',
+        subtitle: 'Combined Arms Warfare, Asymmetric Operations & Urban Tactical Policing Doctrine',
+        diagram: DIAGRAMS.tactics,
+        overview: `Tactics and Maneuver govern the employment and ordered arrangement of forces in relation to each other and the adversary to achieve positional advantage. Rather than attritional head-on collisions, maneuver doctrine seeks to shatter the adversary’s cohesion, exploit flanks and gaps, and dominate complex urban, littoral, and mountainous terrain with speed, surprise, and precision.`,
+        guidelines: [
+          { title: 'Combined Arms Synchronization', desc: 'Integrate infantry, armor, engineers, electronic warfare, and aviation so that countering one arm exposes the adversary to another.' },
+          { title: 'Surface and Gap Exploitation', desc: 'Avoid enemy strongpoints (surfaces); probe aggressively to locate undefended seams (gaps) and penetrate deep into rear command areas.' },
+          { title: 'Urban Close-Quarters & Cordon Doctrine', desc: 'For tactical policing and counter-insurgency, isolate objectives via concentric outer/inner perimeters before executing controlled entry.' },
+          { title: 'Deception & Signature Management', desc: 'Use multispectral camouflage, decoy formations, and radio silence to mask the main effort axis until the decisive moment.' }
+        ],
+        articles: [
+          {
+            ref: 'VIWSD-TAC-2026-011',
+            title: 'Small-Unit Swarm Maneuver in Dense Subterranean & Urban Terrain',
+            author: 'Maj. Gen. (Ret.) R. S. Rathore',
+            abstract: 'Outlines fireteam-level autonomous maneuver tactics supported by micro-UAS scouts and loitering munitions in megacity environments.',
+            body: 'Dense urban environments neutralize conventional long-range standoff advantages by compressing engagement distances to under 100 meters and introducing vertical (high-rise) and subterranean (metro/sewer) dimensions. Modern tactical squads must operate as networked micro-teams equipped with tethered drones, wall-penetrating radar, and modular breaching charges to clear multi-story structures while minimizing civilian exposure.'
+          },
+          {
+            ref: 'VIWSD-TAC-2026-024',
+            title: 'Concentric Cordon & Hostage Rescue Protocols for Metropolitan SWAT',
+            author: 'IGP (Ret.) D. K. Chatterjee, Policing Tactics Chair',
+            abstract: 'Codifies rapid perimeter isolation, sniper overwatch integration, and crisis negotiation synchronization during active-shooter events.',
+            body: 'In high-casualty urban active-shooter or barricade scenarios, the first responding patrol elements must immediately transition from passive containment to rapid contact teams to halt ongoing lethality, while specialized tactical units establish layered outer cordons and precision overwatch.'
+          }
+        ]
+      },
+      {
+        id: 'logistics',
+        label: 'Logistics',
+        shortLabel: 'LOGISTICS',
+        code: 'DIV-04',
+        category: 'DIVISION',
+        subtitle: 'Contested Sustainment, Strategic Mobility & Critical Supply Chain Resilience',
+        diagram: DIAGRAMS.logistics,
+        overview: `Logistics is the science of planning and carrying out the movement, sustainment, and maintenance of forces. Strategy and tactics determine what is possible, but logistics dictates what is sustainable. In contested theaters and large-scale civil emergencies, logistics networks must be agile, dispersed, cyber-hardened, and capable of operating under persistent long-range interdiction.`,
+        guidelines: [
+          { title: 'Distributed Hub-and-Spoke Architecture', desc: 'Eliminate massive, vulnerable single-point supply depots in favor of mobile, camouflaged forward logistics nodes.' },
+          { title: 'Predictive Condition-Based Sustainment', desc: 'Utilize IoT vehicle diagnostics and ammunition burn-rate telemetry to push resupply convoys before units reach critical thresholds.' },
+          { title: 'Expeditionary Additive Manufacturing', desc: 'Deploy ruggedized 3D metal and polymer printers at forward maintenance bases to fabricate critical spare parts on demand.' },
+          { title: 'Golden-Hour Medical Evacuation (MEDEVAC)', desc: 'Position forward surgical teams and tactical combat casualty care (TCCC) medics within 60 minutes of high-risk operational zones.' }
+        ],
+        articles: [
+          {
+            ref: 'VIWSD-LOG-2026-005',
+            title: 'Autonomous Uncrewed Convoy & Aerial Resupply in Contested Corridors',
+            author: 'Brig. (Ret.) P. K. Menon, Sustainment Directorate',
+            abstract: 'Evaluates leader-follower autonomous ground trucks and heavy-lift cargo drones for last-mile resupply under artillery threat.',
+            body: 'Last-mile logistics convoys suffer the highest casualty rates in modern asymmetric warfare due to ambush, IEDs, and loitering munitions. Pairing uncrewed robotic ground resupply vehicles with heavy-lift multi-rotor cargo UAVs enables continuous ammunition, water, and medical delivery to forward outposts without risking human transport crews.'
+          },
+          {
+            ref: 'VIWSD-LOG-2026-017',
+            title: 'Rapid Mobilization Logistics for National Disaster & Civil Order Policing',
+            author: 'Dr. S. Bandyopadhyay, Strategic Infrastructure Fellow',
+            abstract: 'Presents a surge-capacity framework for deploying rapid-reaction police battalions across state borders within 12 hours.',
+            body: 'Sudden civil unrest or critical infrastructure sabotage demands rapid airlift and rail mobilization of reserve policing units complete with modular command trailers, mobile communications towers, and self-sustaining field kitchens.'
+          }
+        ]
+      },
+      {
+        id: 'firepower',
+        label: 'Firepower',
+        shortLabel: 'FIREPOWER',
+        code: 'DIV-05',
+        category: 'DIVISION',
+        subtitle: 'Joint Precision Fires, Layered Air/Missile Defense & Graduated Policing Force Continuum',
+        diagram: DIAGRAMS.firepower,
+        overview: `Firepower provides the destructive, suppressive, and non-lethal coercive force essential to defeating the adversary’s ability and will to fight. From long-range precision artillery, electronic attack, and integrated air defense to calibrated less-lethal policing munitions, modern firepower doctrine emphasizes surgical accuracy, airspace deconfliction, and strict proportionality.`,
+        guidelines: [
+          { title: 'Massed Precision Over Indiscriminate Volume', desc: 'Employ GPS/inertial/laser-guided munitions to achieve decisive target neutralization with minimal ammunition expenditure and collateral impact.' },
+          { title: 'Layered Integrated Air & Missile Defense (IAMD)', desc: 'Combine counter-UAS electronic jammers, SHORAD autocannons, and medium/long-range surface-to-air interceptors.' },
+          { title: 'Dynamic Airspace & Fires Deconfliction', desc: 'Enforce real-time digital Restricted Operating Zones (ROZs) so artillery trajectories never intersect friendly UAV or medevac corridors.' },
+          { title: 'Graduated Escalation of Force (EOF)', desc: 'In policing and peacekeeping operations, maintain a seamless continuum from acoustic/optical deterrence and less-lethal rounds to precision lethal overwatch.' }
+        ],
+        articles: [
+          {
+            ref: 'VIWSD-FIR-2026-012',
+            title: 'Counter-Swarm Defense: Layered Kinetic & Directed-Energy Point Protection',
+            author: 'Air Cmde (Ret.) V. K. Joshi',
+            abstract: 'Examines cost-per-engagement economics of defeating low-cost FPV and loitering drone swarms using RF defeat, smart airburst, and high-energy lasers.',
+            body: 'Expending multi-million-dollar surface-to-air missiles against low-cost commercial-derivative drone swarms is economically unsustainable. Effective point defense requires an automated kill-web combining passive RF detection, soft-kill protocol hijacking, programmable 30mm airburst ammunition, and solid-state directed energy.'
+          },
+          {
+            ref: 'VIWSD-FIR-2026-021',
+            title: 'Proportionality & Collateral Damage Estimation (CDE) in Urban Operations',
+            author: 'Col. H. S. Gill & Legal Advisor N. Verma',
+            abstract: 'Establishes quantitative blast-fragmentation modeling and precision munition selection rules for populated environments.',
+            body: 'Operational legitimacy depends on strict adherence to International Humanitarian Law and domestic Use-of-Force statutes. Pre-strike CDE software models structural shielding, weapon fusing delays, and angle of impact to ensure tactical objectives are achieved without disproportionate civilian harm.'
+          }
+        ]
+      },
+      {
+        id: 'ci',
+        label: 'Counter Intelligence',
+        shortLabel: 'COUNTER INTELLIGENCE',
+        code: 'DIV-06',
+        category: 'DIVISION',
+        subtitle: 'OPSEC, Counter-Espionage, Insider Threat Detection & Sovereign Information Protection',
+        diagram: DIAGRAMS.ci,
+        overview: `Counter Intelligence (CI) comprises activities conducted to identify, deceive, exploit, disrupt, or protect against espionage, sabotage, subversion, and insider threats directed by foreign intelligence services or hostile non-state actors. CI serves as the shield of every military and policing institution, safeguarding operational plans, technological secrets, and personnel integrity.`,
+        guidelines: [
+          { title: 'Zero-Trust Compartmentation (Need-to-Know)', desc: 'Restrict classified operational plans into strict cryptographic compartments; rank or seniority alone never grants automatic access.' },
+          { title: 'Continuous Personnel Vetting & Insider Analytics', desc: 'Monitor anomalous data exfiltration, unexplained financial shifts, and foreign contact patterns across cleared personnel.' },
+          { title: 'Technical Surveillance Counter-Measures (TSCM)', desc: 'Conduct routine RF spectrum sweeps, TEMPEST shielding audits, and SCIF inspections to detect covert listening or optical implants.' },
+          { title: 'Strategic Deception & Double-Agent Operations', desc: 'Turn detected penetration attempts into controlled channels to feed fabricated capabilities and timelines to adversary collectors.' }
+        ],
+        articles: [
+          {
+            ref: 'VIWSD-CI-2026-003',
+            title: 'Countering Synthetic Media & Honey-Trap Spearphishing Against Defense Staff',
+            author: 'Ranjit Biswas CIO CAS CMAS',
+            abstract: 'Details defensive protocols against AI voice-cloned executive impersonation and targeted social-engineering elicitation.',
+            body: 'Hostile intelligence services increasingly leverage generative AI voice synthesis and deepfake video calls impersonating senior commanders to bypass authentication procedures and elicit sensitive deployment schedules. Defense and policing organizations must enforce out-of-band cryptographic challenge-response tokens for all sensitive voice/video directives.'
+          },
+          {
+            ref: 'VIWSD-CI-2026-016',
+            title: 'Supply-Chain Hardware Trojans & Sovereign Firmware Verification',
+            author: 'Dr. A. K. Sengupta, Cyber Counter-Intelligence Lab',
+            abstract: 'Provides a forensic inspection framework for detecting unauthorized microcontrollers and backdoors in tactical communications hardware.',
+            body: 'Hardware-level implants introduced during third-party component manufacturing can bypass software encryption entirely. Mandatory X-ray board tomography, side-channel power analysis, and reproducible firmware builds are essential prerequisites before fielding any communications or surveillance equipment.'
+          }
+        ]
+      },
+      {
+        id: 'membership',
+        label: 'Membership Form',
+        shortLabel: 'MEMBERSHIP FORM',
+        code: 'REG-07',
+        category: 'PORTAL',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>`
+      },
+      {
+        id: 'nominated',
+        label: 'Nominated Personnel',
+        shortLabel: 'NOMINATED TASKING',
+        code: 'CMD-08',
+        category: 'ROSTER',
+        icon: `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>`
+      }
+    ];
+
+    // =========================================================================
+    // 5. NOMINATED INDIVIDUALS FOR ONLINE TASKING ROSTER
+    //    (FIRST ENTRY MANDATED: Ranjit Biswas CIO CAS CMAS)
+    // =========================================================================
+    const NOMINATED_PERSONNEL = [
+      {
+        serial: 'TASK-001',
+        name: 'Ranjit Biswas CIO CAS CMAS',
+        rankRole: 'Principal Strategic Architect & Lead Online Tasking Nominee',
+        division: 'Command & Control / Counter Intelligence / All-Source ISR',
+        clearance: 'APEX TIER-I // SOVEREIGN TASKING',
+        status: 'ACTIVE — LEAD NOMINEE',
+        taskingFocus: 'Strategic Cyber-Intelligence Architecture, Multi-Division Doctrinal Audit, Autonomous Defense Systems & Online Operational Tasking Oversight.',
+        featured: true
+      },
+      {
+        serial: 'TASK-002',
+        name: 'Maj. Gen. (Ret.) Devendra Pratap Singh',
+        rankRole: 'Senior Operational Doctrine Fellow',
+        division: 'Tactics and Maneuver',
+        clearance: 'TIER-I // OPERATIONAL',
+        status: 'ACTIVE TASKING',
+        taskingFocus: 'Combined Arms Mountain & Urban Warfare Wargaming, Brigade Maneuver Doctrine Review.',
+        featured: false
+      },
+      {
+        serial: 'TASK-003',
+        name: 'Air Cmde (Ret.) Vikramaditya Joshi',
+        rankRole: 'Director of Joint Fires & Airspace Integration',
+        division: 'Firepower',
+        clearance: 'TIER-I // OPERATIONAL',
+        status: 'ACTIVE TASKING',
+        taskingFocus: 'Counter-UAS Layered Point Defense & Precision Stand-Off Munition Deconfliction.',
+        featured: false
+      },
+      {
+        serial: 'TASK-004',
+        name: 'IGP (Ret.) Subhashini Rao',
+        rankRole: 'Chair of Metropolitan Policing & Homeland Security',
+        division: 'Command and Control / Tactics',
+        clearance: 'TIER-I // LAW ENFORCEMENT',
+        status: 'ACTIVE TASKING',
+        taskingFocus: 'Unified Incident Command, Counter-Terror SWAT Containment & Civil Order Rapid Response.',
+        featured: false
+      },
+      {
+        serial: 'TASK-005',
+        name: 'Dr. Anirban Chakraborty',
+        rankRole: 'Principal SIGINT & Geospatial Fusion Researcher',
+        division: 'ISR',
+        clearance: 'TIER-I // TECHNICAL',
+        status: 'ACTIVE TASKING',
+        taskingFocus: 'Synthetic Aperture Radar Edge-AI Target Classification & Multi-INT Sensor Cross-Cueing.',
+        featured: false
+      },
+      {
+        serial: 'TASK-006',
+        name: 'Brig. (Ret.) Harpreet Singh Gill',
+        rankRole: 'Lead Contested Sustainment & Mobility Strategist',
+        division: 'Logistics',
+        clearance: 'TIER-I // SUSTAINMENT',
+        status: 'ACTIVE TASKING',
+        taskingFocus: 'Autonomous Convoy Routing, Forward Additive Manufacturing & Strategic Airlift Mobilization.',
+        featured: false
+      }
+    ];
+
+    // Store submitted papers & applications in session state
+    const sessionSubmissions = [];
+    const sessionMembers = [];
+
+    let activeTabId = 'home';
+
+    // =========================================================================
+    // 6. RENDER NAVIGATION (SYNCHRONIZED HORIZONTAL TABS + LEFT SIDE MENU)
+    // =========================================================================
+    function renderNavigation() {
+      const horizContainer = document.getElementById('horizontal-tabs');
+      const sideContainer = document.getElementById('sidebar-menu');
+
+      horizContainer.innerHTML = TABS.map(tab => {
+        const isActive = tab.id === activeTabId;
+        return `
+          <button
+            onclick="switchTab('${tab.id}')"
+            class="px-3.5 py-3 text-xs font-semibold tracking-wider uppercase whitespace-nowrap transition flex items-center gap-2 ${
+              isActive
+                ? 'tab-active-horiz'
+                : 'text-slate-300 hover:text-command-goldLight hover:bg-command-900/80'
+            }"
+          >
+            <span class="font-mono text-[10px] ${isActive ? 'text-command-gold' : 'text-slate-500'}">${tab.code}</span>
+            <span>${tab.shortLabel}</span>
+          </button>
+        `;
+      }).join('');
+
+      sideContainer.innerHTML = TABS.map((tab, idx) => {
+        const isActive = tab.id === activeTabId;
+        const showDivider = idx === 1 || idx === 7;
+        return `
+          ${showDivider ? `<div class="pt-2 pb-1 px-3 text-[10px] font-mono uppercase tracking-widest text-slate-500 border-t border-slate-800/80 mt-2">${idx === 1 ? 'Warfare & Policing Divisions' : 'Enrollment & Tasking'}</div>` : ''}
+          <button
+            onclick="switchTab('${tab.id}')"
+            class="w-full text-left px-3 py-2.5 rounded-r-lg text-xs font-medium transition flex items-center justify-between group ${
+              isActive
+                ? 'tab-active-side font-bold'
+                : 'text-slate-300 hover:bg-command-800/80 hover:text-white border-l-4 border-transparent'
+            }"
+          >
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="font-mono text-[10px] px-1.5 py-0.5 rounded ${isActive ? 'bg-command-gold/20 text-command-goldLight' : 'bg-command-950 text-slate-400 group-hover:text-command-gold'}">${tab.code}</span>
+              <span class="truncate">${tab.label}</span>
+            </div>
+            <span class="text-[10px] ${isActive ? 'text-command-gold' : 'text-slate-600 group-hover:text-slate-400'}">&rsaquo;</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('left-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const isHidden = sidebar.classList.contains('-translate-x-full');
+      if (isHidden) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function switchTab(tabId) {
+      activeTabId = tabId;
+      renderNavigation();
+      renderMainContent();
+
+      // Close mobile drawer if open
+      const sidebar = document.getElementById('left-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (sidebar && !sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 7. SHARED MODULES FOR EACH DIVISION: PAPER UPLOAD + CONTACT FORM
+    // =========================================================================
+    function renderPaperUploadAndContact(tab) {
+      return `
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 pt-4">
+          <!-- RESEARCH PAPER UPLOAD & PEER REVIEW SUBMISSION PORTAL -->
+          <section class="tactical-card rounded-xl p-6 border-t-4 border-t-command-gold flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded bg-command-gold/15 border border-command-gold/40 text-command-goldLight font-mono text-[11px] font-bold">
+                  DOCTRINAL PEER-REVIEW INTAKE // ${tab.code}
+                </span>
+                <span class="text-[11px] font-mono text-slate-400">PDF / DOCX / TEX</span>
+              </div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-white">
+                ${tab.label} — Research Paper Upload
+              </h3>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                Upload monographs, after-action analyses, or tactical whitepapers for formal evaluation by the ${tab.label} Directorate Review Board.
+              </p>
+
+              <form id="upload-form-${tab.id}" onsubmit="handlePaperSubmit(event, '${tab.id}', '${tab.label}')" class="mt-4 space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-mono uppercase text-slate-300 mb-1">Author Name &amp; Rank/Title *</label>
+                    <input type="text" name="authorName" required placeholder="e.g., Maj. A. Sharma / Research Fellow"
+                      class="w-full rounded-lg bg-command-950 border border-slate-700 focus:border-command-gold focus:outline-none px-3 py-2 text-xs text-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-mono uppercase text-slate-300 mb-1">Official / Institutional Email *</label>
+                    <input type="email" name="authorEmail" required placeholder="author@defense-research.org"
+                      class="w-full rounded-lg bg-command-950 border border-slate-700 focus:border-command-gold focus:outline-none px-3 py-2 text-xs text-white" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-mono uppercase text-slate-300 mb-1">Manuscript / Research Paper Title *</label>
+                  <input type="text" name="paperTitle" required placeholder="Enter full doctrinal title of your research paper"
+                    class="w-full rounded-lg bg-command-950 border border-slate-700 focus:border-command-gold focus:outline-none px-3 py-2 text-xs text-white" />
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-mono uppercase text-slate-300 mb-1">Executive Abstract / Operational Scope *</label>
+                  <textarea name="paperAbstract" rows="2" required placeholder="Summarize thesis, tactical methodology, and strategic implications..."
+                    class="w-full rounded-lg bg-command-950 border border-slate-700 focus:border-command-gold focus:outline-none px-3 py-2 text-xs text-white"></textarea>
+                </div>
+
+                <!-- File Upload Box + Prominent Upload Button -->
+                <div class="rounded-lg border-2 border-dashed border-command-gold/45 bg-command-950/90 p-4 text-center hover:border-command-gold transition">
+                  <input type="file" id="file-input-${tab.id}" name="manuscriptFile" accept=".pdf,.doc,.docx,.txt,.tex" required
+                    onchange="updateFileLabel('${tab.id}')" class="hidden" />
+                  <label for="file-input-${tab.id}"
+                    class="cursor-pointer inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-command-goldDark via-command-gold to-amber-500 text-command-950 font-bold text-xs uppercase tracking-wider shadow-lg hover:brightness-110 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                    </svg>
+                    <span>Upload Research Paper</span>
+                  </label>
+                  <!-- REQUIRED EXACT TEXT DIRECTLY BELOW UPLOAD BUTTON -->
+                  <p class="mt-2 text-xs font-semibold text-command-goldLight tracking-wide">
+                    Submit your paper here for review
+                  </p>
+                  <p id="file-name-${tab.id}" class="mt-1 text-[11px] font-mono text-slate-400">
+                    No file selected (Max 50MB • Unclassified / Open Research Only)
+                  </p>
+                </div>
+
+                <button type="submit"
+                  class="w-full py-2.5 px-4 rounded-lg bg-command-800 hover:bg-command-700 border border-command-gold/50 text-command-goldLight font-mono font-bold text-xs uppercase tracking-wider transition">
+                  Transmit Manuscript to ${tab.shortLabel} Review Board &rarr;
+                </button>
+              </form>
+            </div>
+
+            <div id="upload-receipt-${tab.id}" class="hidden mt-4 p-3.5 rounded-lg bg-emerald-950/70 border border-emerald-500/50 text-xs text-emerald-200 space-y-1"></div>
+          </section>
+
+          <!-- DIRECTORATE CONTACT & INQUIRY FORM -->
+          <section class="tactical-card rounded-xl p-6 border-t-4 border-t-command-crimson flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded bg-red-950/80 border border-red-500/40 text-red-300 font-mono text-[11px] font-bold">
+                  DIRECT COMMAND LIAISON // ${tab.code}
+                </span>
+                <span class="text-[11px] font-mono text-emerald-400">DISPATCH READY</span>
+              </div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-white">
+                Contact ${tab.label} Directorate
+              </h3>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                Direct inquiries regarding doctrinal clarifications, joint wargaming proposals, or peer-review status to the ${tab.label} Chair.
+              </p>
+
+              <form id="contact-form-${tab.id}" onsubmit="handleContactSubmit(event, '${tab.id}', '${tab.label}')" class="mt-4 space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-mono uppercase text-slate-300 mb-1">Full Name *</label>
+                    <input type="text" name="senderName" required placeholder="Your Full Name"
+                      class="w-full rounded-lg bg-command-950 border border-slate-700 focus:border-command-gold focus:outline-none px-3 py-2 text-xs text-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-mono uppercase text-slate-300 mb-1">Rank / Service / Affiliation *</label>
+                    <input type="text" name="senderRank" required placeholder="e.g., DSP / Capt / Defense Analyst"
+                      class="w-full rounded-lg bg-command-950 border border-slate-700 focus:border-command-gold focus:outline-none px-3 py-2 text-xs text-white" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-mono uppercase text-slate-300 mb-1">Return Email Address *</label>
+                    <input type="email" name="senderEmail" required placeholder="name@domain.org"
+                      class="w-full rounded-lg bg-command-950 border border-slate-700 focus:border-command-gold focus:outline-none px-3 py-2 text-xs text-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-mono uppercase text-slate-300 mb-1">Inquiry Classification</label>
+                    <select name="inquiryType"
+                      class="w-full rounded-lg bg-command-950 border border-slate-700 focus:border-command-gold focus:outline-none px-3 py-2 text-xs text-white">
+                      <option value="Doctrinal Consultation">Doctrinal Consultation</option>
+                      <option value="Paper Review Status">Paper Review Status</option>
+                      <option value="Policing / Tactical Advisory">Policing / Tactical Advisory</option>
+                      <option value="Joint Research Collaboration">Joint Research Collaboration</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-mono uppercase text-slate-300 mb-1">Operational Message / Dispatch *</label>
+                  <textarea name="senderMessage" rows="4" required placeholder="Enter your message for the ${tab.label} Directorate..."
+                    class="w-full rounded-lg bg-command-950 border border-slate-700 focus:border-command-gold focus:outline-none px-3 py-2 text-xs text-white"></textarea>
+                </div>
+
+                <button type="submit"
+                  class="w-full py-2.5 px-4 rounded-lg bg-gradient-to-r from-red-900 to-command-crimson hover:brightness-110 border border-red-400/40 text-white font-mono font-bold text-xs uppercase tracking-wider transition shadow-lg">
+                  Dispatch Secure Inquiry to ${tab.shortLabel} &rarr;
+                </button>
+              </form>
+            </div>
+
+            <div id="contact-receipt-${tab.id}" class="hidden mt-4 p-3.5 rounded-lg bg-sky-950/70 border border-sky-500/50 text-xs text-sky-200 space-y-1"></div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. RENDER MAIN CONTENT BASED ON ACTIVE TAB
+    // =========================================================================
+    function renderMainContent() {
+      const container = document.getElementById('main-content');
+
+      if (activeTabId === 'home') {
+        container.innerHTML = renderHomeTab();
+        return;
+      }
+
+      if (activeTabId === 'membership') {
+        container.innerHTML = renderMembershipTab();
+        return;
+      }
+
+      if (activeTabId === 'nominated') {
+        container.innerHTML = renderNominatedTab();
+        return;
+      }
+
+      // Otherwise render one of the 6 Military & Policing Divisions
+      const division = TABS.find(t => t.id === activeTabId);
+      if (!division) return;
+
+      container.innerHTML = `
+        <div class="fade-in space-y-8">
+          <!-- DIVISION COMMAND BANNER -->
+          <div class="tactical-card rounded-xl p-6 sm:p-8 relative overflow-hidden border-l-4 border-l-command-gold">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-command-gold/15 border border-command-gold/40 text-command-goldLight font-mono text-xs font-bold">
+                <span>DIRECTORATE ${division.code}</span>
+                <span>•</span>
+                <span>MILITARY &amp; POLICING DOCTRINE</span>
+              </div>
+              <span class="font-mono text-xs text-slate-400">DOCTRINAL STANDARD: VIWSD-FM-2026</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-black text-white tracking-wide uppercase">
+              ${division.label}
+            </h2>
+            <p class="text-sm sm:text-base text-command-goldLight font-medium mt-1">
+              ${division.subtitle}
+            </p>
+            <p class="text-sm text-slate-300 mt-4 leading-relaxed max-w-4xl">
+              ${division.overview}
+            </p>
+          </div>
+
+          <!-- TACTICAL DIAGRAM & VISUAL SCHEMATIC SECTION -->
+          <section class="tactical-card rounded-xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+              <div>
+                <span class="text-[11px] font-mono uppercase tracking-widest text-command-gold">OPERATIONAL ARCHITECTURE &amp; VISUAL SCHEMATIC</span>
+                <h3 class="font-display text-lg font-bold text-white">Tactical Doctrine &amp; System Flow Diagram</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-command-950 border border-slate-700 font-mono text-[11px] text-slate-300">
+                DIAGRAM VERIFIED // ${division.code}
+              </span>
+            </div>
+            <div class="overflow-x-auto">
+              ${division.diagram}
+            </div>
+          </section>
+
+          <!-- DOCTRINAL NOTES & OPERATIONAL GUIDELINES -->
+          <section class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[11px] font-mono uppercase tracking-widest text-command-gold">MANDATORY FIELD &amp; STAFF DIRECTIVES</span>
+                <h3 class="font-display text-xl font-bold text-white">Doctrinal Notes &amp; Operational Guidelines</h3>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${division.guidelines.map((g, index) => `
+                <div class="tactical-card rounded-xl p-5 border-l-2 border-l-command-gold/70">
+                  <div class="flex items-center gap-2.5 mb-2">
+                    <span class="w-7 h-7 rounded-md bg-command-gold/15 border border-command-gold/40 text-command-goldLight font-mono text-xs font-bold flex items-center justify-center">
+                      0${index + 1}
+                    </span>
+                    <h4 class="font-bold text-sm sm:text-base text-white">${g.title}</h4>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    ${g.desc}
+                  </p>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- PEER-REVIEWED RESEARCH ARTICLES & MONOGRAPHS -->
+          <section class="space-y-4">
+            <div>
+              <span class="text-[11px] font-mono uppercase tracking-widest text-command-gold">PUBLISHED MONOGRAPHS &amp; WORKING PAPERS</span>
+              <h3 class="font-display text-xl font-bold text-white">Featured Research Articles — ${division.label}</h3>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              ${division.articles.map(art => `
+                <article class="tactical-card rounded-xl p-6 flex flex-col justify-between space-y-4">
+                  <div class="space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+                      <span class="px-2 py-0.5 rounded bg-command-950 border border-command-gold/30 text-command-goldLight">${art.ref}</span>
+                      <span class="text-emerald-400">PEER-REVIEWED MONOGRAPH</span>
+                    </div>
+                    <h4 class="font-display text-base sm:text-lg font-bold text-white leading-snug">
+                      ${art.title}
+                    </h4>
+                    <div class="text-xs font-mono text-amber-300/90">
+                      Author(s): ${art.author}
+                    </div>
+                    <div class="p-3 rounded-lg bg-command-950/90 border border-slate-800 text-xs text-slate-300 italic">
+                      <strong class="not-italic text-slate-200">Abstract:</strong> ${art.abstract}
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed pt-1">
+                      ${art.body}
+                    </p>
+                  </div>
+                  <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                    <span>ARCHIVE: VIWSD REPOSITORY</span>
+                    <button onclick="showToast('Citation Copied', 'Reference ${art.ref} copied to clipboard for academic/doctrinal citation.', 'success'); copyRef('${art.ref}')"
+                      class="text-command-goldLight hover:underline font-semibold">
+                      Copy Citation ID
+                    </button>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- PAPER UPLOAD & CONTACT FORM MODULE -->
+          ${renderPaperUploadAndContact(division)}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. HOME TAB VIEW
+    // =========================================================================
+    function renderHomeTab() {
+      const divisionCards = TABS.filter(t => t.category === 'DIVISION');
+      return `
+        <div class="fade-in space-y-8">
+          <!-- HERO STRATEGIC COMMAND BRIEF -->
+          <section class="tactical-card rounded-2xl p-6 sm:p-9 relative overflow-hidden border border-command-gold/40 gold-glow">
+            <div class="max-w-4xl space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-command-crimson/20 border border-command-crimson/50 text-red-300 font-mono text-xs font-semibold">
+                <span>NON-UNIVERSITY INDEPENDENT STRATEGIC INSTITUTE</span>
+                <span>•</span>
+                <span>GLOBAL DEFENSE &amp; POLICING DOCTRINE</span>
+              </div>
+              <h2 class="font-display text-2xl sm:text-4xl font-black text-white leading-tight">
+                Advancing Joint Military Strategy, Asymmetric Warfare &amp; Tactical Policing Science
+              </h2>
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                The <strong class="text-command-goldLight">Vanguard Institute of Warfare &amp; Strategic Doctrine (VIWSD)</strong> operates as an autonomous defense and law-enforcement research nexus. We unite military strategists, senior policing commanders, intelligence analysts, and technical fellows to author operational doctrine, evaluate peer-reviewed research papers, and execute online strategic tasking.
+              </p>
+              <div class="pt-2 flex flex-wrap gap-3">
+                <button onclick="switchTab('c2')" class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-command-goldDark via-command-gold to-amber-500 text-command-950 font-bold text-xs uppercase tracking-wider shadow-lg hover:brightness-110 transition">
+                  Explore Warfare Divisions &rarr;
+                </button>
+                <button onclick="switchTab('membership')" class="px-5 py-2.5 rounded-lg bg-command-800 hover:bg-command-700 border border-command-gold/50 text-command-goldLight font-bold text-xs uppercase tracking-wider transition">
+                  Enroll as Author / Researcher / Online Officer
+                </button>
+                <button onclick="switchTab('nominated')" class="px-5 py-2.5 rounded-lg bg-command-950 hover:bg-command-900 border border-slate-700 text-slate-200 font-bold text-xs uppercase tracking-wider transition">
+                  View Nominated Tasking Roster
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- CHARTER & LEGAL COMPLIANCE NOTICE -->
+          <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="tactical-card rounded-xl p-5 border-t-2 border-t-command-gold">
+              <div class="text-xs font-mono text-command-gold uppercase font-bold mb-1">01 // INSTITUTIONAL CHARTER</div>
+              <h3 class="font-display text-base font-bold text-white mb-2">Independent Research Institute</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Chartered strictly as an independent strategic research and doctrinal review institute (non-degree granting), dedicated to high-impact defense and policing publications.
+              </p>
+            </div>
+            <div class="tactical-card rounded-xl p-5 border-t-2 border-t-command-radar">
+              <div class="text-xs font-mono text-command-radar uppercase font-bold mb-1">02 // PEER-REVIEW PIPELINE</div>
+              <h3 class="font-display text-base font-bold text-white mb-2">Open Manuscript Submission</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Every warfare and policing division hosts an active manuscript intake portal where researchers submit papers for blind doctrinal evaluation and publication.
+              </p>
+            </div>
+            <div class="tactical-card rounded-xl p-5 border-t-2 border-t-command-crimsonBright">
+              <div class="text-xs font-mono text-red-400 uppercase font-bold mb-1">03 // ONLINE TASKING COMMAND</div>
+              <h3 class="font-display text-base font-bold text-white mb-2">Nominated Tasking Directorate</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Led by <strong class="text-amber-300">Ranjit Biswas CIO CAS CMAS</strong>, our nominated specialists execute rapid online doctrinal assessments, wargaming audits, and policy briefs.
+              </p>
+            </div>
+          </section>
+
+          <!-- SIX WARFARE & POLICING DIVISIONS QUICK-ACCESS GRID -->
+          <section class="space-y-4">
+            <div class="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-mono uppercase tracking-widest text-command-gold">OPERATIONAL DIRECTORATES</span>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Warfare &amp; Policing Research Divisions</h3>
+              </div>
+              <span class="text-xs text-slate-400">Select any division to view diagrams, articles &amp; upload papers</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+              ${divisionCards.map(div => `
+                <div onclick="switchTab('${div.id}')" class="cursor-pointer tactical-card rounded-xl p-5 flex flex-col justify-between group transition hover:-translate-y-0.5">
+                  <div>
+                    <div class="flex items-center justify-between mb-3">
+                      <span class="px-2.5 py-0.5 rounded bg-command-950 border border-command-gold/35 text-command-goldLight font-mono text-xs font-bold">
+                        ${div.code}
+                      </span>
+                      <span class="text-xs font-mono text-slate-400 group-hover:text-command-gold transition">OPEN DIVISION &rarr;</span>
+                    </div>
+                    <h4 class="font-display text-lg font-bold text-white group-hover:text-command-goldLight transition">
+                      ${div.label}
+                    </h4>
+                    <p class="text-xs text-amber-300/90 font-medium mt-1">${div.subtitle}</p>
+                    <p class="text-xs text-slate-300 mt-3 line-clamp-3 leading-relaxed">
+                      ${div.overview}
+                    </p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                    <span>DIAGRAMS + 2 ARTICLES</span>
+                    <span class="text-emerald-400">PAPER UPLOAD OPEN</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- HOME EXECUTIVE DIAGRAM: DOCTRINAL REVIEW & TASKING WORKFLOW -->
+          <section class="tactical-card rounded-xl p-6 space-y-4">
+            <div>
+              <span class="text-[11px] font-mono uppercase tracking-widest text-command-gold">INSTITUTE ARCHITECTURE</span>
+              <h3 class="font-display text-lg font-bold text-white">VIWSD Doctrinal Research &amp; Online Tasking Workflow</h3>
+            </div>
+            <div class="overflow-x-auto">
+              <svg viewBox="0 0 820 180" class="w-full h-auto rounded-lg bg-command-950 border border-slate-800 p-2" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arrowHome" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#d4af37"/>
+                  </marker>
+                </defs>
+                <rect x="20" y="45" width="165" height="85" rx="8" fill="#162036" stroke="#38bdf8" stroke-width="1.8"/>
+                <text x="102" y="75" text-anchor="middle" fill="#7dd3fc" font-weight="700" font-size="11">1. RESEARCH INTAKE</text>
+                <text x="102" y="93" text-anchor="middle" fill="#cbd5e1" font-size="9">Authors &amp; Officers</text>
+                <text x="102" y="108" text-anchor="middle" fill="#94a3b8" font-size="9">Upload Division Papers</text>
+
+                <line x1="185" y1="87" x2="225" y2="87" stroke="#d4af37" stroke-width="2" marker-end="url(#arrowHome)"/>
+
+                <rect x="230" y="45" width="165" height="85" rx="8" fill="#162036" stroke="#d4af37" stroke-width="1.8"/>
+                <text x="312" y="75" text-anchor="middle" fill="#f3d060" font-weight="700" font-size="11">2. DOCTRINAL AUDIT</text>
+                <text x="312" y="93" text-anchor="middle" fill="#cbd5e1" font-size="9">6 Division Review Boards</text>
+                <text x="312" y="108" text-anchor="middle" fill="#94a3b8" font-size="9">Wargame &amp; Tactical Vetting</text>
+
+                <line x1="395" y1="87" x2="435" y2="87" stroke="#d4af37" stroke-width="2" marker-end="url(#arrowHome)"/>
+
+                <rect x="440" y="45" width="175" height="85" rx="8" fill="#162036" stroke="#10b981" stroke-width="1.8"/>
+                <text x="527" y="75" text-anchor="middle" fill="#6ee7b7" font-weight="700" font-size="11">3. ONLINE TASKING</text>
+                <text x="527" y="93" text-anchor="middle" fill="#cbd5e1" font-size="9">Nominated Command Cell</text>
+                <text x="527" y="108" text-anchor="middle" fill="#f3d060" font-size="9">Lead: Ranjit Biswas CIO CAS CMAS</text>
+
+                <line x1="615" y1="87" x2="655" y2="87" stroke="#d4af37" stroke-width="2" marker-end="url(#arrowHome)"/>
+
+                <rect x="660" y="45" width="140" height="85" rx="8" fill="#162036" stroke="#ef4444" stroke-width="1.8"/>
+                <text x="730" y="75" text-anchor="middle" fill="#fca5a5" font-weight="700" font-size="11">4. FIELD PUBLICATION</text>
+                <text x="730" y="93" text-anchor="middle" fill="#cbd5e1" font-size="9">VIWSD Monograph</text>
+                <text x="730" y="108" text-anchor="middle" fill="#94a3b8" font-size="9">&amp; Policing Directives</text>
+              </svg>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. MEMBERSHIP FORM TAB (ENROLL AS AUTHOR / RESEARCHER / ONLINE OFFICER)
+    // =========================================================================
+    function renderMembershipTab() {
+      return `
+        <div class="fade-in space-y-8 max-w-5xl mx-auto">
+          <div class="tactical-card rounded-xl p-6 sm:p-8 border-l-4 border-l-command-gold">
+            <span class="px-2.5 py-1 rounded bg-command-gold/15 border border-command-gold/40 text-command-goldLight font-mono text-xs font-bold">
+              DIRECTORATE ENROLLMENT // REG-07
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-black text-white mt-3">
+              Institute Membership &amp; Commissioning Application
+            </h2>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+              Apply for formal accreditation with the <strong class="text-command-goldLight">Vanguard Institute of Warfare &amp; Strategic Doctrine</strong> as a contributing <strong class="text-white">Author</strong>, <strong class="text-white">Researcher</strong>, or <strong class="text-white">Online Officer</strong>. Approved members receive manuscript submission credentials, peer-review board eligibility, and consideration for online tasking assignments.
+            </p>
+          </div>
+
+          <div class="tactical-card rounded-xl p-6 sm:p-8">
+            <form id="membership-application-form" onsubmit="handleMembershipSubmit(event)" class="space-y-6">
+              <!-- Role Selection Cards -->
+              <div>
+                <label class="block text-xs font-mono uppercase tracking-wider text-command-gold mb-3">
+                  1. Select Enrollment Role Designation *
+                </label>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <label class="cursor-pointer rounded-xl bg-command-950 border border-slate-700 hover:border-command-gold p-4 flex items-start gap-3 transition">
+                    <input type="radio" name="memberRole" value="Author" required class="mt-1 accent-amber-400" checked />
+                    <div>
+                      <div class="font-bold text-sm text-white">Doctrinal Author</div>
+                      <p class="text-xs text-slate-400 mt-1">Publish strategic monographs, field manuals, and tactical articles across warfare &amp; policing divisions.</p>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer rounded-xl bg-command-950 border border-slate-700 hover:border-command-gold p-4 flex items-start gap-3 transition">
+                    <input type="radio" name="memberRole" value="Researcher" required class="mt-1 accent-amber-400" />
+                    <div>
+                      <div class="font-bold text-sm text-white">Strategic Researcher</div>
+                      <p class="text-xs text-slate-400 mt-1">Conduct empirical defense analysis, OSINT/ISR modeling, wargaming studies, and peer reviews.</p>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer rounded-xl bg-command-950 border border-slate-700 hover:border-command-gold p-4 flex items-start gap-3 transition">
+                    <input type="radio" name="memberRole" value="Online Officer" required class="mt-1 accent-amber-400" />
+                    <div>
+                      <div class="font-bold text-sm text-white">Online Officer</div>
+                      <p class="text-xs text-slate-400 mt-1">Serve in remote operational tasking cells, doctrinal vetting committees, and incident simulation command.</p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Personal & Service Credentials -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Full Legal Name &amp; Post-Nominals *</label>
+                  <input type="text" name="fullName" required placeholder="e.g., Capt. Rajesh Verma / Dr. Meera Sen"
+                    class="w-full rounded-lg bg-command-950 border border-slate-700 focus:border-command-gold focus:outline-none px-3.5 py-2.5 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Current Rank / Service / Professional Title *</label>
+                  <input type="text" name="serviceTitle" required placeholder="e.g., Serving/Retd Officer, IPS/Police, Defense Analyst"
+                    class="w-full rounded-lg bg-command-950 border border-slate-700 focus:border-command-gold focus:outline-none px-3.5 py-2.5 text-sm text-white" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Official Email Address *</label>
+                  <input type="email" name="email" required placeholder="officer@organization.org"
+                    class="w-full rounded-lg bg-command-950 border border-slate-700 focus:border-command-gold focus:outline-none px-3.5 py-2.5 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Contact Phone / Signal Number *</label>
+                  <input type="tel" name="phone" required placeholder="+91 / International"
+                    class="w-full rounded-lg bg-command-950 border border-slate-700 focus:border-command-gold focus:outline-none px-3.5 py-2.5 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Primary Warfare / Policing Division *</label>
+                  <select name="primaryDivision" required
+                    class="w-full rounded-lg bg-command-950 border border-slate-700 focus:border-command-gold focus:outline-none px-3.5 py-2.5 text-sm text-white">
+                    <option value="Command and Control">DIV-01: Command and Control</option>
+                    <option value="ISR">DIV-02: ISR (Intel, Surveillance &amp; Recon)</option>
+                    <option value="Tactics and Maneuver">DIV-03: Tactics and Maneuver</option>
+                    <option value="Logistics">DIV-04: Logistics</option>
+                    <option value="Firepower">DIV-05: Firepower</option>
+                    <option value="Counter Intelligence">DIV-06: Counter Intelligence</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-mono uppercase text-slate-300 mb-1.5">Service Background, Publications &amp; Domain Expertise *</label>
+                <textarea name="credentials" rows="4" required placeholder="Detail your military, policing, intelligence, cybersecurity, or strategic research credentials..."
+                  class="w-full rounded-lg bg-command-950 border border-slate-700 focus:border-command-gold focus:outline-none px-3.5 py-2.5 text-sm text-white"></textarea>
+              </div>
+
+              <div class="p-4 rounded-lg bg-command-950 border border-slate-800 flex items-start gap-3">
+                <input type="checkbox" id="vetting-attest" required class="mt-1 accent-amber-400" />
+                <label for="vetting-attest" class="text-xs text-slate-300 leading-relaxed">
+                  I solemnly attest that all submitted credentials are accurate, that I will abide by VIWSD Operational Security (OPSEC) guidelines, and that I will never upload classified state secrets onto public/unclassified research nodes.
+                </label>
+              </div>
+
+              <button type="submit"
+                class="w-full sm:w-auto px-8 py-3 rounded-lg bg-gradient-to-r from-command-goldDark via-command-gold to-amber-500 text-command-950 font-bold text-xs uppercase tracking-widest shadow-xl hover:brightness-110 transition">
+                Submit Enrollment Application to Command Secretariat &rarr;
+              </button>
+            </form>
+
+            <div id="membership-receipt" class="hidden mt-6 p-5 rounded-xl bg-emerald-950/75 border border-emerald-500/50 text-xs text-emerald-100 space-y-2"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 11. NOMINATED PERSONNEL TAB (RANJIT BISWAS CIO CAS CMAS LISTED FIRST)
+    // =========================================================================
+    function renderNominatedTab() {
+      const lead = NOMINATED_PERSONNEL[0];
+      const others = NOMINATED_PERSONNEL.slice(1);
+
+      return `
+        <div class="fade-in space-y-8">
+          <div class="tactical-card rounded-xl p-6 sm:p-8 border-l-4 border-l-command-gold">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded bg-command-gold/15 border border-command-gold/40 text-command-goldLight font-mono text-xs font-bold">
+                OFFICIAL ONLINE TASKING ROSTER // CMD-08
+              </span>
+              <span class="font-mono text-xs text-emerald-400">STATUS: ACTIVE ONLINE DEPLOYMENT</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-black text-white mt-3">
+              Individuals Nominated for Online Tasking
+            </h2>
+            <p class="text-sm text-slate-300 mt-2 max-w-4xl leading-relaxed">
+              The following distinguished strategists, defense officers, policing leaders, and technical specialists are officially nominated by the VIWSD Directorate for real-time online doctrinal tasking, peer-review adjudication, and strategic advisory operations.
+            </p>
+          </div>
+
+          <!-- FEATURED PRIMARY NOMINEE CARD: RANJIT BISWAS CIO CAS CMAS -->
+          <section class="tactical-card rounded-2xl p-6 sm:p-8 border-2 border-command-gold gold-glow relative overflow-hidden">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="px-3 py-1 rounded bg-command-gold text-command-950 font-mono text-xs font-black tracking-wider">
+                    NOMINEE #01 • ${lead.serial}
+                  </span>
+                  <span class="px-2.5 py-1 rounded bg-emerald-950 border border-emerald-500/50 text-emerald-300 font-mono text-xs font-bold">
+                    ${lead.status}
+                  </span>
+                  <span class="px-2.5 py-1 rounded bg-red-950/80 border border-red-500/40 text-red-200 font-mono text-xs">
+                    ${lead.clearance}
+                  </span>
+                </div>
+
+                <h3 class="font-display text-2xl sm:text-3xl font-black text-command-goldLight tracking-wide">
+                  ${lead.name}
+                </h3>
+                <div class="text-sm sm:text-base font-semibold text-white">
+                  ${lead.rankRole}
+                </div>
+                <div class="text-xs font-mono text-sky-300">
+                  ASSIGNED DIRECTORATES: ${lead.division}
+                </div>
+                <p class="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed pt-1">
+                  <strong class="text-white">Online Tasking Mandate:</strong> ${lead.taskingFocus}
+                </p>
+              </div>
+
+              <div class="shrink-0 bg-command-950/90 border border-command-gold/35 rounded-xl p-4 sm:p-5 space-y-2.5 min-w-[240px]">
+                <div class="text-[11px] font-mono text-command-gold uppercase font-bold border-b border-slate-800 pb-1.5">
+                  COMMAND CREDENTIALS
+                </div>
+                <div class="flex justify-between text-xs">
+                  <span class="text-slate-400">Roster Position:</span>
+                  <span class="font-mono font-bold text-white">01 (PRIMARY)</span>
+                </div>
+                <div class="flex justify-between text-xs">
+                  <span class="text-slate-400">Designations:</span>
+                  <span class="font-mono font-bold text-command-goldLight">CIO • CAS • CMAS</span>
+                </div>
+                <div class="flex justify-between text-xs">
+                  <span class="text-slate-400">Tasking Mode:</span>
+                  <span class="font-mono font-bold text-emerald-400">24/7 ONLINE</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- COMPLETE NOMINATED PERSONNEL TABLE -->
+          <section class="tactical-card rounded-xl overflow-hidden">
+            <div class="p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-display text-lg font-bold text-white">Complete Online Tasking Directorate Roster</h3>
+                <p class="text-xs text-slate-400">Verified nominees cleared for remote doctrinal synthesis &amp; operational review</p>
+              </div>
+              <span class="font-mono text-xs text-command-goldLight">TOTAL NOMINEES: 0${NOMINATED_PERSONNEL.length}</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-command-950 border-b border-slate-800 text-[11px] font-mono uppercase text-command-gold">
+                    <th class="py-3.5 px-4">Task ID</th>
+                    <th class="py-3.5 px-4">Nominated Individual</th>
+                    <th class="py-3.5 px-4">Appointment / Role</th>
+                    <th class="py-3.5 px-4">Division Assignment</th>
+                    <th class="py-3.5 px-4">Online Tasking Portfolio</th>
+                    <th class="py-3.5 px-4">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/80 text-xs">
+                  ${NOMINATED_PERSONNEL.map((person, index) => `
+                    <tr class="${index === 0 ? 'bg-command-gold/10' : 'hover:bg-command-800/40'} transition">
+                      <td class="py-4 px-4 font-mono font-bold ${index === 0 ? 'text-command-goldLight' : 'text-slate-400'} whitespace-nowrap">
+                        ${person.serial}
+                      </td>
+                      <td class="py-4 px-4 font-bold ${index === 0 ? 'text-command-goldLight text-sm' : 'text-white'} whitespace-nowrap">
+                        ${person.name}
+                      </td>
+                      <td class="py-4 px-4 text-slate-200">
+                        ${person.rankRole}
+                      </td>
+                      <td class="py-4 px-4 font-mono text-[11px] text-sky-300">
+                        ${person.division}
+                      </td>
+                      <td class="py-4 px-4 text-slate-300 max-w-md leading-relaxed">
+                        ${person.taskingFocus}
+                      </td>
+                      <td class="py-4 px-4 whitespace-nowrap">
+                        <span class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold ${
+                          index === 0
+                            ? 'bg-command-gold text-command-950'
+                            : 'bg-emerald-950 text-emerald-300 border border-emerald-600/40'
+                        }">
+                          ${person.status}
+                        </span>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 12. INTERACTIVE FORM & UPLOAD HANDLERS
+    // =========================================================================
+    function updateFileLabel(tabId) {
+      const input = document.getElementById(`file-input-${tabId}`);
+      const label = document.getElementById(`file-name-${tabId}`);
+      if (input && input.files && input.files.length > 0) {
+        const file = input.files[0];
+        const sizeKB = (file.size / 1024).toFixed(1);
+        label.innerHTML = `<span class="text-emerald-400 font-semibold">ATTACHED: ${file.name}</span> (${sizeKB} KB)`;
+      }
+    }
+
+    function handlePaperSubmit(event, tabId, divisionLabel) {
+      event.preventDefault();
+      const form = event.target;
+      const formData = new FormData(form);
+      const author = formData.get('authorName');
+      const title = formData.get('paperTitle');
+      const fileInput = document.getElementById(`file-input-${tabId}`);
+      const fileName = fileInput && fileInput.files[0] ? fileInput.files[0].name : 'Manuscript_Attached.pdf';
+
+      const trackingId = `VIWSD-${tabId.toUpperCase()}-${Math.floor(100000 + Math.random() * 900000)}`;
+      sessionSubmissions.push({ trackingId, divisionLabel, author, title, fileName, timestamp: new Date().toISOString() });
+
+      const receipt = document.getElementById(`upload-receipt-${tabId}`);
+      receipt.classList.remove('hidden');
+      receipt.innerHTML = `
+        <div class="font-bold text-emerald-300 uppercase font-mono">MANUSCRIPT LOGGED FOR PEER REVIEW</div>
+        <div><strong>Tracking Reference:</strong> <span class="font-mono text-white">${trackingId}</span></div>
+        <div><strong>Division:</strong> ${divisionLabel}</div>
+        <div><strong>Paper Title:</strong> "${title}" (${fileName})</div>
+        <div class="text-[11px] text-emerald-300/90 pt-1">Assigned to the ${divisionLabel} Review Board &amp; Online Tasking Cell.</div>
+      `;
+
+      showToast('Research Paper Submitted', `"${title}" logged under Tracking ID ${trackingId} for ${divisionLabel} peer review.`, 'success');
+      form.reset();
+      document.getElementById(`file-name-${tabId}`).textContent = 'No file selected (Max 50MB • Unclassified / Open Research Only)';
+    }
+
+    function handleContactSubmit(event, tabId, divisionLabel) {
+      event.preventDefault();
+      const form = event.target;
+      const formData = new FormData(form);
+      const sender = formData.get('senderName');
+      const dispatchId = `MSG-${tabId.toUpperCase()}-${Math.floor(10000 + Math.random() * 90000)}`;
+
+      const receipt = document.getElementById(`contact-receipt-${tabId}`);
+      receipt.classList.remove('hidden');
+      receipt.innerHTML = `
+        <div class="font-bold text-sky-300 uppercase font-mono">SECURE DISPATCH TRANSMITTED</div>
+        <div><strong>Dispatch ID:</strong> <span class="font-mono text-white">${dispatchId}</span></div>
+        <div><strong>Recipient:</strong> ${divisionLabel} Directorate Chair</div>
+        <div class="text-[11px] text-sky-300/90 pt-1">Thank you, ${sender}. A response will be routed to your registered email.</div>
+      `;
+
+      showToast('Directorate Inquiry Sent', `Your message to the ${divisionLabel} Directorate has been logged (${dispatchId}).`, 'success');
+      form.reset();
+    }
+
+    function handleMembershipSubmit(event) {
+      event.preventDefault();
+      const form = event.target;
+      const formData = new FormData(form);
+      const role = formData.get('memberRole');
+      const fullName = formData.get('fullName');
+      const division = formData.get('primaryDivision');
+      const appId = `MBR-${Math.floor(100000 + Math.random() * 900000)}`;
+
+      sessionMembers.push({ appId, role, fullName, division });
+
+      const receipt = document.getElementById('membership-receipt');
+      receipt.classList.remove('hidden');
+      receipt.innerHTML = `
+        <div class="text-sm font-bold text-emerald-300 font-mono uppercase">ENROLLMENT DOSSIER REGISTERED</div>
+        <p><strong>Application Reference:</strong> <span class="font-mono text-white">${appId}</span></p>
+        <p><strong>Applicant:</strong> ${fullName} • <strong>Requested Role:</strong> <span class="text-command-goldLight font-bold">${role}</span></p>
+        <p><strong>Primary Directorate:</strong> ${division}</p>
+        <p class="text-emerald-200/90 pt-1">Your dossier has been forwarded to the Command Secretariat and Online Tasking Vetting Board.</p>
+      `;
+
+      showToast('Membership Application Submitted', `${fullName} registered for ${role} accreditation (${appId}).`, 'success');
+      form.reset();
+    }
+
+    function copyRef(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {}
+      document.body.removeChild(temp);
+    }
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderNavigation();
+      renderMainContent();
+    });
+  </script>
+</body>
+</html>

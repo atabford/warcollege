@@ -995,11 +995,14 @@
         `;
       }).join('');
 
-      sideContainer.innerHTML = TABS.map((tab, idx) => {
+      sideContainer.innerHTML = [...TABS]
+        .sort((a, b) => (a.id === 'administration' ? -1 : b.id === 'administration' ? 1 : 0))
+        .map((tab) => {
         const isActive = tab.id === activeTabId;
-        const showDivider = idx === 1 || idx === 7;
+        const originalIdx = TABS.indexOf(tab);
+        const showDivider = originalIdx === 1 || originalIdx === 7;
         return `
-          ${showDivider ? `<div class="pt-2 pb-1 px-3 text-[10px] font-mono uppercase tracking-widest text-slate-500 border-t border-slate-800/80 mt-2">${idx === 1 ? 'Warfare & Policing Divisions' : 'Enrollment & Tasking'}</div>` : ''}
+          ${showDivider ? `<div class="pt-2 pb-1 px-3 text-[10px] font-mono uppercase tracking-widest text-slate-500 border-t border-slate-800/80 mt-2">${originalIdx === 1 ? 'Warfare & Policing Divisions' : 'Enrollment & Tasking'}</div>` : ''}
           <button
             onclick="switchTab('${tab.id}')"
             class="w-full text-left px-3 py-2.5 rounded-r-lg text-xs font-medium transition flex items-center justify-between group ${
